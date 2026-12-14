@@ -144,5 +144,6 @@ drop policy if exists "Owners or manager update products" on public.marketplace_
 create policy "Owners or manager update products" on public.marketplace_products
 for update to authenticated using (owner_id = (select auth.uid()) or public.is_manager())
 with check (owner_id = (select auth.uid()) or public.is_manager());
-drop policy if exists "Owners or manager delete products" on public.marketplace_products
+drop policy if exists "Owners or manager delete products" on public.marketplace_products;
+create policy "Owners or manager delete products" on public.marketplace_products
 for delete to authenticated using (owner_id = (select auth.uid()) or public.is_manager());
