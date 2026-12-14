@@ -20,6 +20,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <body>
 <header><div class="wrap top"><div class="brand">HAEDR AI <i>●</i></div><nav class="nav">
 <button class="btn hidden" id="servicesNav" onclick="go('services')">الخدمات</button>
+<button class="btn hidden" id="productsNav" onclick="go('products')">المنتجات</button>
 <button class="btn hidden" id="accountNav" onclick="go('account')">حسابي</button>
 <button class="btn primary" id="authToggle" onclick="go('account')">دخول / تسجيل</button>
 </nav></div></header>
@@ -110,7 +111,7 @@ async function loadAccount(){
 function renderAuth(){
  const signed=!!currentUser;
  $("privateMarketplace").classList.toggle("hidden",!signed);
- $("servicesNav").classList.toggle("hidden",!signed);$("accountNav").classList.toggle("hidden",!signed);
+ $("servicesNav").classList.toggle("hidden",!signed);$("productsNav").classList.toggle("hidden",!signed);$("accountNav").classList.toggle("hidden",!signed);
  $("authArea").classList.toggle("hidden",signed);$("dashboard").classList.toggle("hidden",!signed);
  $("userBadge").textContent=signed?currentProfile?.display_name||"حسابي":"زائر";
  $("authToggle").textContent=signed?"حسابي":"دخول / تسجيل";
