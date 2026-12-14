@@ -128,9 +128,9 @@ async function loadAccount(){
  renderAuth();
  try{
   const {data,error}=await db.from("marketplace_profiles").upsert(fallback,{onConflict:"user_id"}).select().single();
-  if(error){msg("profileMsg","تم تسجيل الدخول، لكن إعداد ملف الحساب يحتاج مراجعة قاعدة البيانات: "+error.message,true)}
-  else{currentProfile=data;renderAuth();msg("profileMsg","تم تسجيل الدخول بنجاح.")}
- }catch(e){msg("profileMsg","تم تسجيل الدخول، لكن تعذر حفظ ملف الحساب: "+(e?.message||"خطأ غير معروف"),true)}
+  if(error){msg("profileMsg","تم تسجيل الدخول بنجاح. يلزم تفعيل قاعدة بيانات المنصة حتى تعمل المنتجات والخدمات.",true)}
+  else{currentProfile=data;renderAuth();msg("profileMsg","أهلاً بك! حسابك جاهز.")}
+ }catch(e){msg("profileMsg","تم تسجيل الدخول. بعض ميزات المنصة تنتظر تفعيل قاعدة البيانات.",true)}
  await Promise.allSettled([loadMyData(),loadServices(),loadProducts()]);
 }
 function renderAuth(){
@@ -143,6 +143,7 @@ function renderAuth(){
  $("authArea").classList.toggle("hidden",signed);$("dashboard").classList.toggle("hidden",!signed);
  $("userBadge").textContent=signed?currentProfile?.display_name||"حسابي":"زائر";
  $("authToggle").textContent=signed?"حسابي":"دخول / تسجيل";
+ $("authToggle").classList.toggle("hidden",signed);
  if(signed){
   $("welcomeName").textContent="أهلاً، "+(currentProfile?.display_name||"");
   $("accountTypeLabel").textContent=currentProfile?.account_type==="freelancer"?"حساب مستقل · يمكنك نشر خدماتك":"صاحب مشروع / مشتري · يمكنك نشر المنتجات وطلب الخدمات";
