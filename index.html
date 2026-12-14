@@ -72,6 +72,8 @@ function searchFromHero(){$("searchBox").value=$("heroSearch").value.trim();go("
 function chooseCategory(cat){$("categoryFilter").value=cat;go("services");renderServices()}
 function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(v){return Number(v||0).toLocaleString("ar",{maximumFractionDigits:2})}
+function populateCurrencyOptions(){const fallback=["USD","EUR","GBP","TRY","AED","SAR","CAD","AUD","JPY","CNY","INR","CHF","SEK","NOK","DKK","NZD","SGD","ZAR","EGP","JOD","KWD","QAR","BHD","OMR","MAD","TND","PKR","BDT","IDR","MYR","THB","PHP","BRL","MXN"];let codes=fallback;try{if(Intl.supportedValuesOf)codes=Intl.supportedValuesOf("currency")}catch(e){}$("productCurrency").innerHTML=codes.map(x=>'<option value="'+esc(x)+'">'+x+'</option>').join("");$("productCurrency").value="USD"}
+populateCurrencyOptions();
 function msg(id,text,isError=false){$(id).textContent=text;$(id).style.color=isError?"var(--red)":"var(--green)"}
 async function signup(){
  const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,type=$("regType").value;
