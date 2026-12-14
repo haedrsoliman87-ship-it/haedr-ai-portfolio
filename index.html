@@ -32,7 +32,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div id="privateMarketplace" class="hidden">
 <section id="products">
 <div class="sectionHead"><div><h2>منتجات أصحاب المشاريع</h2><div class="muted">منتجات معروضة من أصحاب المشاريع المسجلين.</div></div><button class="btn" onclick="loadProducts()">تحديث القائمة</button></div>
-<div id="productStatus" class="searchStatus" aria-live="polite">عم نحمّل المنتجات...</div><div id="productGrid" class="grid"><div class="empty">جارٍ تحميل المنتجات...</div></div>
+<div class="filters"><input id="productSearch" placeholder="ابحث عن منتج أو وصفه..." oninput="renderProducts()"><select id="productCurrencyFilter" onchange="renderProducts()"><option value="">كل العملات</option></select></div><div id="productStatus" class="searchStatus" aria-live="polite">عم نحمّل المنتجات...</div><div id="productGrid" class="grid"><div class="empty">جارٍ تحميل المنتجات...</div></div>
 </section>
 <section id="services">
 <div class="sectionHead"><div><h2>الخدمات المنشورة</h2><div class="muted">تصفح الخدمات المتاحة من المستقلين.</div></div><button class="btn" onclick="loadServices()">تحديث القائمة</button></div>
@@ -132,8 +132,12 @@ async function loadProducts(){
 }
 function renderProducts(){
  const grid=$("productGrid");if(!grid)return;
- $("productStatus").textContent="عرض "+products.length+" منتج";
- grid.innerHTML=products.length?products.map(p=>{const image=validImageUrl(p.image_url);return '<article class="service">'+(image?'<img class="productImage" loading="lazy" src="'+esc(image)+'" alt="'+esc(p.title)+'" onerror="this.remove()">':'')+'<span class="chip">منتج</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="serviceFoot"><span class="price">'+money(p.price)+' '+esc(p.currency||'USD')+' <small class="muted">السعر</small></span><button class="primary" onclick="orderProduct(\''+p.id+'\')">اطلب المنتج</button></div><div class="muted">بلد البائع: '+esc(p.seller_country||'غير محدد')+'</div></article>'}).join(""):'<div class="empty">لا توجد منتجات منشورة حالياً.</div>';
+ const q=($("productSearch")?.value||"").trim().toLowerCase(),currency=$("productCurrencyFilter")?.value||"";
+ const filtered=products.filter(p=>(!currency||(p.currency||"USD")===currency)&&(!q||(p.title+" "+p.description+" "+(p.seller_country||"")).toLowerCase().includes(q)));
+ const currencies=[...new Set(products.map(p=>p.currency||"USD"))].sort();
+ const select=$("productCurrencyFilter");if(select){const current=select.value;select.innerHTML='<option value="">كل العملات</option>'+currencies.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");select.value=current;}
+ $("productStatus").textContent="عرض "+filtered.length+" من أصل "+products.length+" منتج";
+ grid.innerHTML=filtered.length?filtered.map(p=>{const image=validImageUrl(p.image_url);return '<article class="service">'+(image?'<img class="productImage" loading="lazy" src="'+esc(image)+'" alt="'+esc(p.title)+'" onerror="this.remove()">':'')+'<span class="chip">منتج</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="serviceFoot"><span class="price">'+money(p.price)+' '+esc(p.currency||'USD')+' <small class="muted">السعر</small></span><button class="primary" onclick="orderProduct(\''+p.id+'\')">اطلب المنتج</button></div><div class="muted">بلد البائع: '+esc(p.seller_country||'غير محدد')+'</div></article>'}).join(""):'<div class="empty">ما لقينا منتجات مطابقة لبحثك.</div>';
 }
 function validImageUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
 async function publishProduct(){
