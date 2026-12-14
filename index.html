@@ -44,7 +44,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="sectionHead"><div><h2>حسابك على HAEDR AI</h2><div class="muted">سجل كـ مستقل أو صاحب مشروع.</div></div><span id="userBadge" class="chip">زائر</span></div>
 <div id="authArea" class="authGrid">
 <div class="panel"><h3>تسجيل الدخول</h3><label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username"><label>كلمة المرور</label><div class="passwordField"><input id="loginPassword" type="password" autocomplete="current-password"><button class="passwordToggle" type="button" aria-controls="loginPassword" aria-pressed="false" onclick="togglePasswordVisibility('loginPassword',this)">إظهار</button></div><button class="primary" style="width:100%;margin-top:8px" onclick="login()">دخول</button><div id="loginMsg" class="error"></div></div>
-<div class="panel"><h3>إنشاء حساب جديد</h3><label>الاسم الظاهر</label><input id="regName" placeholder="اسمك أو اسم نشاطك"><label>نوع الحساب</label><select id="regType"><option value="freelancer">مستقل - أقدم خدمات</option><option value="client">صاحب مشروع - أطلب خدمة</option></select><label>البريد الإلكتروني</label><input id="regEmail" type="email" autocomplete="email"><label>كلمة المرور (8 أحرف على الأقل)</label><div class="passwordField"><input id="regPassword" type="password" minlength="8" autocomplete="new-password"><button class="passwordToggle" type="button" aria-controls="regPassword" aria-pressed="false" onclick="togglePasswordVisibility('regPassword',this)">إظهار</button></div><button class="primary" style="width:100%;margin-top:8px" onclick="signup()">إنشاء الحساب</button><div id="signupMsg" class="success"></div></div>
+<div class="panel"><h3>إنشاء حساب جديد</h3><label>الاسم الظاهر</label><input id="regName" placeholder="اسمك أو اسم نشاطك"><label>نوع الحساب</label><select id="regType"><option value="freelancer">مستقل - أقدم خدمات</option><option value="client">صاحب مشروع / مشتري - أنشر منتجاتي وأشتري</option></select><label>البريد الإلكتروني</label><input id="regEmail" type="email" autocomplete="email"><label>كلمة المرور (8 أحرف على الأقل)</label><div class="passwordField"><input id="regPassword" type="password" minlength="8" autocomplete="new-password"><button class="passwordToggle" type="button" aria-controls="regPassword" aria-pressed="false" onclick="togglePasswordVisibility('regPassword',this)">إظهار</button></div><button class="primary" style="width:100%;margin-top:8px" onclick="signup()">إنشاء الحساب</button><div id="signupMsg" class="success"></div></div>
 </div>
 <div id="dashboard" class="hidden">
 <div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h3 id="welcomeName" style="margin:0"></h3><div id="accountTypeLabel" class="muted"></div></div><button onclick="logout()">تسجيل الخروج</button></div><div id="profileMsg" class="success"></div></div>
@@ -117,7 +117,7 @@ function renderAuth(){
  $("authToggle").textContent=signed?"حسابي":"دخول / تسجيل";
  if(signed){
   $("welcomeName").textContent="أهلاً، "+(currentProfile?.display_name||"");
-  $("accountTypeLabel").textContent=currentProfile?.account_type==="freelancer"?"حساب مستقل · يمكنك نشر خدماتك":"حساب صاحب مشروع · يمكنك طلب الخدمات";
+  $("accountTypeLabel").textContent=currentProfile?.account_type==="freelancer"?"حساب مستقل · يمكنك نشر خدماتك":"صاحب مشروع / مشتري · يمكنك نشر المنتجات وطلب الخدمات";
   $("freelancerTools").classList.toggle("hidden",currentProfile?.account_type!=="freelancer");
   $("clientTools").classList.toggle("hidden",currentProfile?.account_type!=="client");
  }
@@ -148,9 +148,14 @@ async function orderProduct(productId){
  if(!currentUser){go("account");msg("loginMsg","سجّل الدخول أولاً حتى تطلب المنتج.",true);return}
  const p=products.find(x=>x.id===productId);if(!p||p.owner_id===currentUser.id){alert("لا يمكنك طلب منتجك الخاص.");return}
  const qty=Number(prompt("كم قطعة تريد؟","1"));if(!Number.isInteger(qty)||qty<1||qty>99)return;
- const {error}=await db.from("marketplace_product_orders").insert({product_id:p.id,buyer_id:currentUser.id,seller_id:p.owner_id,quantity:qty,unit_price:p.price,currency:p.currency||"USD",status:"pending_payment"});
+ const {error}=await db.from("marketplace_product_orders").insert({product_id:p.id,buyer_id:currentUser.id,seller_id:p.owner_id,quantity:qty,unit_price:p.price,currency:p.currency||"USD",status:"requested"});
  if(error){alert("تعذر تسجيل طلب الشراء. تأكد من تشغيل تحديث قاعدة البيانات.");return}
  alert("تم تسجيل طلبك مبدئياً. لم يتم تحصيل أي مبلغ؛ الدفع غير مفعّل حالياً.");await loadMyData();
+}
+async function setProductOrderStatus(id,status){
+ const {error}=await db.from("marketplace_product_orders").update({status}).eq("id",id).eq("seller_id",currentUser.id);
+ if(error){alert("تعذر تحديث الطلب: "+error.message);return}
+ await loadMyData();
 }
 async function loadServices(){
  if(!currentUser){services=[];$("serviceGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة الخدمات.</div>';return}
@@ -200,7 +205,7 @@ async function loadMyData(){
   db.from("marketplace_product_orders").select("id,product_id,buyer_id,seller_id,quantity,unit_price,currency,status,created_at").or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id).order("created_at",{ascending:false})
  ]);
  $("requestsList").innerHTML=reqRes.error?'<div class="muted">تعذر تحميل الطلبات.</div>':(reqRes.data||[]).length?reqRes.data.map(r=>`<div class="item"><b>طلب مشروع</b><div class="muted">${esc(r.details)}</div><span class="chip">${esc(r.status)}</span>${isFree&&r.status==="pending"?` <button onclick="setRequestStatus('${r.id}','accepted')">قبول الطلب</button> <button onclick="setRequestStatus('${r.id}','declined')">اعتذار</button>`:""}</div>`).join(""):'لا توجد طلبات بعد.';
- $("productOrders").innerHTML=orderRes.error?'<div class="muted">تعذر تحميل طلبات الشراء. شغّل تحديث قاعدة البيانات.</div>':(orderRes.data||[]).length?orderRes.data.map(o=>'<div class="item"><b>طلب '+(o.buyer_id===currentUser.id?'شراء':'بيع')+'</b><div class="muted">'+o.quantity+' × '+money(o.unit_price)+' '+esc(o.currency)+' · '+esc(o.status)+'</div></div>').join(""):'لا توجد طلبات شراء بعد.';$("myProducts").innerHTML=prodRes.error?'<div class="muted">تعذر تحميل المنتجات.</div>':(prodRes.data||[]).length?prodRes.data.map(p=>'<div class="item"><b>'+esc(p.title)+'</b><div class="muted">'+money(p.price)+' · '+esc(p.status)+'</div></div>').join(""):'لا توجد منتجات منشورة.';
+ $("productOrders").innerHTML=orderRes.error?'<div class="muted">تعذر تحميل طلبات الشراء. شغّل تحديث قاعدة البيانات.</div>':(orderRes.data||[]).length?orderRes.data.map(o=>'<div class="item"><b>طلب '+(o.buyer_id===currentUser.id?'شراء':'بيع')+'</b><div class="muted">'+o.quantity+' × '+money(o.unit_price)+' '+esc(o.currency)+' · '+({requested:"بانتظار رد البائع",accepted:"تم قبول الطلب",rejected:"مرفوض",fulfilled:"تم التسليم",cancelled:"ملغي"}[o.status]||esc(o.status))+'</div>'+(o.seller_id===currentUser.id&&o.status==="requested"?' <button onclick="setProductOrderStatus(\''+o.id+'\',\'accepted\')">قبول</button> <button onclick="setProductOrderStatus(\''+o.id+'\',\'rejected\')">رفض</button>':o.seller_id===currentUser.id&&o.status==="accepted"?' <button onclick="setProductOrderStatus(\''+o.id+'\',\'fulfilled\')">تأكيد التسليم</button>':'')+'</div>').join(""):'لا توجد طلبات شراء بعد.';$("myProducts").innerHTML=prodRes.error?'<div class="muted">تعذر تحميل المنتجات.</div>':(prodRes.data||[]).length?prodRes.data.map(p=>'<div class="item"><b>'+esc(p.title)+'</b><div class="muted">'+money(p.price)+' · '+esc(p.status)+'</div></div>').join(""):'لا توجد منتجات منشورة.';
  $("myServices").innerHTML=svcRes.error?'<div class="muted">تعذر تحميل الخدمات.</div>':(svcRes.data||[]).length?svcRes.data.map(s=>`<div class="item"><b>${esc(s.title)}</b><div class="muted">${esc(s.category)} · ${money(s.price)} · ${esc(s.status)}</div></div>`).join(""):'لا توجد خدمات منشورة.';
 }
 async function setRequestStatus(id,status){
