@@ -135,3 +135,91 @@ grant select, insert, update, delete on public.marketplace_services to authentic
 grant select, insert, update, delete on public.marketplace_products to authenticated;
 grant select, insert on public.marketplace_requests to authenticated;
 grant select, insert on public.marketplace_product_orders to authenticated;
+
+
+-- Role integrity: users choose a role at registration, but cannot later
+-- change it through profile updates or write into another role's features.
+create or replace function public.prevent_profile_role_change()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.account_type is distinct from old.account_type then
+    raise exception 'Account type cannot be changed after registration';
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists marketplace_profile_role_immutable on public.marketplace_profiles;
+create trigger marketplace_profile_role_immutable
+before update on public.marketplace_profiles
+for each row execute function public.prevent_profile_role_change();
+
+create or replace function public.enforce_marketplace_roles()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  actor_role text;
+  owner_role text;
+begin
+  if tg_table_name = 'marketplace_services' then
+    select p.account_type into actor_role
+    from public.marketplace_profiles p where p.user_id = auth.uid();
+    if actor_role is distinct from 'freelancer' or new.owner_id is distinct from auth.uid() then
+      raise exception 'Only the signed-in freelancer can publish a service';
+    end if;
+  elsif tg_table_name = 'marketplace_products' then
+    select p.account_type into actor_role
+    from public.marketplace_profiles p where p.user_id = auth.uid();
+    if actor_role is distinct from 'client' or new.owner_id is distinct from auth.uid() then
+      raise exception 'Only the signed-in project owner can publish a product';
+    end if;
+  elsif tg_table_name = 'marketplace_requests' then
+    select p.account_type into actor_role
+    from public.marketplace_profiles p where p.user_id = auth.uid();
+    select p.account_type into owner_role
+    from public.marketplace_profiles p where p.user_id = new.freelancer_id;
+    if actor_role is distinct from 'client'
+       or owner_role is distinct from 'freelancer'
+       or new.client_id is distinct from auth.uid() then
+      raise exception 'Only a project owner can request a freelancer service';
+    end if;
+  elsif tg_table_name = 'marketplace_product_orders' then
+    select p.account_type into actor_role
+    from public.marketplace_profiles p where p.user_id = auth.uid();
+    select p.account_type into owner_role
+    from public.marketplace_profiles p where p.user_id = new.seller_id;
+    if actor_role is distinct from 'client'
+       or owner_role is distinct from 'client'
+       or new.buyer_id is distinct from auth.uid() then
+      raise exception 'Only a signed-in buyer can order another project owner product';
+    end if;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists marketplace_service_role_guard on public.marketplace_services;
+create trigger marketplace_service_role_guard
+before insert or update on public.marketplace_services
+for each row execute function public.enforce_marketplace_roles();
+
+drop trigger if exists marketplace_product_role_guard on public.marketplace_products;
+create trigger marketplace_product_role_guard
+before insert or update on public.marketplace_products
+for each row execute function public.enforce_marketplace_roles();
+
+drop trigger if exists marketplace_request_role_guard on public.marketplace_requests;
+create trigger marketplace_request_role_guard
+before insert or update on public.marketplace_requests
+for each row execute function public.enforce_marketplace_roles();
+
+drop trigger if exists marketplace_order_role_guard on public.marketplace_product_orders;
+create trigger marketplace_order_role_guard
+before insert or update on public.marketplace_product_orders
+for each row execute function public.enforce_marketplace_roles();
