@@ -6,9 +6,9 @@ language sql
 stable
 security invoker
 set search_path = ''
-as $
+as $manager$
   select coalesce((select auth.jwt())->'app_metadata'->>'role' = 'manager', false);
-$;
+$manager$;
 
 -- HAEDR AI marketplace database schema
 -- Apply this complete script in Supabase SQL Editor.
