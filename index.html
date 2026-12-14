@@ -13,6 +13,7 @@ section{padding:20px 0 36px}.sectionHead{display:flex;justify-content:space-betw
 input,textarea,select{width:100%;background:#091727;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:5px 0}textarea{min-height:95px;resize:vertical}label{font-size:13px;color:#c7d8eb}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.service h3{margin:8px 0}.service p{color:var(--muted);line-height:1.7;font-size:14px}.chip{display:inline-block;border:1px solid #326d5a;color:var(--green);border-radius:30px;padding:4px 9px;font-size:11px}.price{font-weight:800;font-size:20px;color:#a9ddff}.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}.hidden{display:none!important}.authGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{background:#332b19;border:1px solid #715e2e;color:#f3dfad;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}.success{color:var(--green);font-size:13px;min-height:22px}.error{color:var(--red);font-size:13px;min-height:22px}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:11px;color:#c8dcf3}.dash{display:grid;grid-template-columns:1fr 1fr;gap:14px}.empty{text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
 footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;text-align:center}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:1fr 1fr}.authGrid,.dash{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 20px,1120px)}.hero h1{font-size:34px}}
+.modalShade{position:fixed;inset:0;background:#020914c9;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modalCard{width:min(520px,100%);background:#102239;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008}.modalActions{display:flex;gap:8px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -46,6 +47,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </div>
 </section>
 <section><div class="notice">تنبيه: هذه نسخة أولية للعرض ونشر الخدمات وطلبات التواصل فقط. لا يوجد دفع إلكتروني أو ضمان أموال أو نظام نزاعات حالياً. لا تشارك كلمات المرور أو بياناتك المالية، وأي اتفاق أو تعامل مدفوع يحتاج إشراف شخص بالغ ومراجعة مناسبة قبل إطلاقه.</div></section>
+<div id="requestModal" class="modalShade hidden" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><div class="modalCard"><h2 id="requestTitle">اطلب الخدمة</h2><p id="requestServiceName" class="muted"></p><label for="requestDetails">تفاصيل طلبك</label><textarea id="requestDetails" placeholder="اشرح شو المطلوب والنتيجة اللي بتتوقعها..."></textarea><div id="requestMsg" class="error" aria-live="polite"></div><div class="modalActions"><button class="primary" onclick="submitServiceRequest()">إرسال الطلب</button><button onclick="closeRequestModal()">إلغاء</button></div></div></div>
 </main>
 <footer><div class="wrap">HAEDR AI · منصة تجريبية للخدمات والمشاريع · جميع الحقوق محفوظة</div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -115,16 +117,22 @@ async function publishService(){
  $("serviceTitle").value="";$("serviceDescription").value="";$("servicePrice").value="";
  msg("publishMsg","تم نشر الخدمة.");await loadServices();await loadMyData();
 }
-async function requestService(serviceId){
+let selectedServiceId=null;
+function requestService(serviceId){
  if(!currentUser){go("account");msg("loginMsg","سجّل الدخول أولاً حتى ترسل طلب مشروع.",true);return}
- if(currentProfile?.account_type!=="client"){alert("هذه الميزة متاحة لحساب صاحب المشروع. استخدم حساباً من هذا النوع لإرسال الطلب.");return}
+ if(currentProfile?.account_type!=="client"){alert("إرسال الطلبات متاح لحساب صاحب المشروع.");return}
  const service=services.find(s=>s.id===serviceId);if(!service)return;
- const details=prompt("اكتب تفاصيل مختصرة عن طلبك:");
- if(details===null)return;if(!details.trim()){alert("اكتب تفاصيل الطلب أولاً.");return}
- const {error}=await db.from("marketplace_requests").insert({service_id:serviceId,client_id:currentUser.id,freelancer_id:service.owner_id,details:details.trim(),status:"pending"});
- if(error){alert("تعذر إرسال الطلب: "+error.message);return}
- alert("تم إرسال طلبك للمستقل.");await loadMyData();
+ selectedServiceId=serviceId;$("requestServiceName").textContent=service.title;$("requestDetails").value="";msg("requestMsg","");$("requestModal").classList.remove("hidden");$("requestDetails").focus();
 }
+function closeRequestModal(){$("requestModal").classList.add("hidden");selectedServiceId=null}
+async function submitServiceRequest(){
+ const details=$("requestDetails").value.trim();if(!selectedServiceId||!details){msg("requestMsg","اكتب تفاصيل الطلب أولاً.",true);return}
+ const service=services.find(s=>s.id===selectedServiceId);if(!service)return;
+ const {error}=await db.from("marketplace_requests").insert({service_id:selectedServiceId,client_id:currentUser.id,freelancer_id:service.owner_id,details,status:"pending"});
+ if(error){msg("requestMsg","تعذر إرسال الطلب: "+error.message,true);return}
+ closeRequestModal();alert("تم إرسال طلبك بنجاح.");await loadMyData();
+}
+
 async function loadMyData(){
  if(!currentUser)return;
  const isFree=currentProfile?.account_type==="freelancer";
