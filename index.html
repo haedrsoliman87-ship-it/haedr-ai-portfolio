@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HAEDR AI | سوق الخدمات والمشاريع</title>
-<meta name="description" content="منصة HAEDR AI لعرض الخدمات وربط أصحاب المشاريع بالمستقلين.">
+<title>HAEDR AI | شركة حيدر</title>
+<meta name="description" content="شركة حيدر للحلول الرقمية والتسويق والخدمات التقنية.">
 <style>
 :root{--bg:#08111f;--panel:#111f32;--panel2:#172a42;--line:#29435f;--txt:#eef5ff;--muted:#a8bad0;--blue:#58b7f3;--green:#65d6a2;--red:#ff9b9b}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1b4263 0,transparent 42%),linear-gradient(160deg,#08111f,#0d1b2d);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
@@ -19,15 +19,16 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </head>
 <body>
 <header><div class="wrap top"><div class="brand">HAEDR AI <i>●</i></div><nav class="nav">
-<button class="btn" onclick="go('services')">تصفح الخدمات</button>
-<button class="btn" onclick="go('account')">حسابي</button>
+<button class="btn hidden" id="servicesNav" onclick="go('services')">الخدمات</button>
+<button class="btn hidden" id="accountNav" onclick="go('account')">حسابي</button>
 <button class="btn primary" id="authToggle" onclick="go('account')">دخول / تسجيل</button>
 </nav></div></header>
 <main class="wrap">
-<div class="hero">
-<div><div class="eyebrow">سوق خدمات مستقلين ومشاريع</div><h1>فكرتك بدها شغل؟<br>ابدأ من هون.</h1><p>اعرض مهاراتك وخدماتك، أو ابحث عن شخص يساعدك بتنفيذ مشروعك. منصة HAEDR AI تجمع أصحاب المشاريع والمستقلين بمكان واحد.</p><div class="nav"><button class="primary" onclick="go('services')">اكتشف الخدمات</button><button onclick="go('account')">أنشئ حسابك مجاناً</button></div><div class="heroSearch"><input id="heroSearch" placeholder="شو الخدمة اللي عم تدور عليها؟"><button class="primary" onclick="searchFromHero()">ابحث</button></div><div class="quickCats"><button onclick="chooseCategory('تصميم')">تصميم</button><button onclick="chooseCategory('برمجة وتطوير')">برمجة</button><button onclick="chooseCategory('كتابة ومحتوى')">كتابة</button><button onclick="chooseCategory('ترجمة')">ترجمة</button></div></div>
-<div class="heroPanel"><span class="chip">HAEDR MARKETPLACE</span><strong>مهارات تتحول إلى فرص</strong><p class="muted">مساحة لعرض الخدمات واستقبال طلبات المشاريع والتواصل حول تفاصيل العمل.</p><div class="mini">🧑‍💻 <b>للمستقلين</b><br><span>أنشئ ملفك وانشر خدماتك.</span></div><div class="mini">📁 <b>لأصحاب المشاريع</b><br><span>تصفح الخدمات وأرسل طلب مشروع.</span></div></div>
+<div class="hero" id="publicHome">
+<div><div class="eyebrow">HAEDR AI · حلول رقمية</div><h1>شركة حيدر<br>نحو حضور رقمي أقوى.</h1><p>نقدّم حلولاً رقمية وخدمات تقنية وتسويقية تساعد الأفراد وأصحاب المشاريع على تطوير أعمالهم والوصول إلى عملائهم.</p><div class="nav"><button class="primary" onclick="go('account')">سجّل الدخول أو أنشئ حساباً</button></div></div>
+<div class="heroPanel"><span class="chip">HAEDR AI COMPANY</span><strong>فكرتك تستحق حضوراً مميزاً</strong><p class="muted">منصة تجمع مقدمي الخدمات وأصحاب المشاريع في مساحة واحدة. سجّل الدخول لاكتشاف الخدمات والمنتجات المنشورة.</p><div class="mini">💡 <b>حلول رقمية</b><br><span>خدمات تقنية وتسويقية للأعمال.</span></div><div class="mini">🤝 <b>مساحة للمشاريع</b><br><span>بعد تسجيل الدخول ستظهر لك أقسام المنصة.</span></div></div>
 </div>
+<div id="privateMarketplace" class="hidden">
 <section id="services">
 <div class="sectionHead"><div><h2>الخدمات المنشورة</h2><div class="muted">تصفح الخدمات المتاحة من المستقلين.</div></div><button class="btn" onclick="loadServices()">تحديث القائمة</button></div>
 <div class="filters"><input id="searchBox" placeholder="ابحث عن خدمة أو مهارة..." oninput="renderServices()"><select id="categoryFilter" onchange="renderServices()"><option value="">كل المجالات</option><option>تصميم</option><option>كتابة ومحتوى</option><option>ترجمة</option><option>برمجة وتطوير</option><option>تسويق</option><option>أعمال وخدمات أخرى</option></select></div>
@@ -47,6 +48,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="dash" style="margin-top:14px"><div class="panel"><h3>طلبات المشاريع</h3><div id="requestsList" class="muted">لا توجد طلبات بعد.</div></div><div class="panel"><h3>خدماتي</h3><div id="myServices" class="muted">لا توجد خدمات منشورة.</div></div></div>
 </div>
 </section>
+</div>
 <section><div class="notice">تنبيه: هذه نسخة أولية للعرض ونشر الخدمات وطلبات التواصل فقط. لا يوجد دفع إلكتروني أو ضمان أموال أو نظام نزاعات حالياً. لا تشارك كلمات المرور أو بياناتك المالية، وأي اتفاق أو تعامل مدفوع يحتاج إشراف شخص بالغ ومراجعة مناسبة قبل إطلاقه.</div></section>
 <div id="requestModal" class="modalShade hidden" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><div class="modalCard"><h2 id="requestTitle">اطلب الخدمة</h2><p id="requestServiceName" class="muted"></p><label for="requestDetails">تفاصيل طلبك</label><textarea id="requestDetails" placeholder="اشرح شو المطلوب والنتيجة اللي بتتوقعها..."></textarea><div id="requestMsg" class="error" aria-live="polite"></div><div class="modalActions"><button class="primary" onclick="submitServiceRequest()">إرسال الطلب</button><button onclick="closeRequestModal()">إلغاء</button></div></div></div>
 </main>
@@ -98,10 +100,12 @@ async function loadAccount(){
  const profile={user_id:user.id,display_name:meta.display_name||user.email.split("@")[0],account_type:["freelancer","client"].includes(meta.account_type)?meta.account_type:"client"};
  const {data,error}=await db.from("marketplace_profiles").upsert(profile,{onConflict:"user_id"}).select().single();
  if(error){msg("profileMsg","تعذر تحميل ملف الحساب: "+error.message,true);return}
- currentProfile=data;renderAuth();await loadMyData();
+ currentProfile=data;renderAuth();await loadMyData();await loadServices();
 }
 function renderAuth(){
  const signed=!!currentUser;
+ $("privateMarketplace").classList.toggle("hidden",!signed);
+ $("servicesNav").classList.toggle("hidden",!signed);$("accountNav").classList.toggle("hidden",!signed);
  $("authArea").classList.toggle("hidden",signed);$("dashboard").classList.toggle("hidden",!signed);
  $("userBadge").textContent=signed?currentProfile?.display_name||"حسابي":"زائر";
  $("authToggle").textContent=signed?"حسابي":"دخول / تسجيل";
@@ -164,6 +168,6 @@ async function setRequestStatus(id,status){
  await loadMyData();
 }
 db.auth.onAuthStateChange((_event,session)=>{if(session){setTimeout(loadAccount,0)}else{currentUser=null;currentProfile=null;renderAuth()}});
-(async()=>{const {data:{session}}=await db.auth.getSession();if(session)await loadAccount();await loadServices()})();
+(async()=>{const {data:{session}}=await db.auth.getSession();if(session){await loadAccount();}else{renderAuth();}})();
 </script>
 </body></html>
