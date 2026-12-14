@@ -103,7 +103,7 @@ async function loadServices(){
 function renderServices(){
  const q=($("searchBox")?.value||"").trim().toLowerCase(),cat=$("categoryFilter")?.value||"";
  const filtered=services.filter(s=>(!cat||s.category===cat)&&(!q||(s.title+" "+s.description+" "+s.category).toLowerCase().includes(q)));
- $("serviceGrid").innerHTML=filtered.length?filtered.map(s=>'<article class="service"><span class="chip">'+esc(s.category)+'</span><h3>'+esc(s.title)+'</h3><p>'+esc(s.description)+'</p><div class="serviceFoot"><span class="price">'+money(s.price)+' <small class="muted">سعر مبدئي</small></span><button class="primary" onclick="requestService(\''+s.id+'\')">اطلب الخدمة</button></div><div class="muted">مدة التنفيذ: '+esc(s.delivery_days)+' يوم</div></article>').join(""):'<div class="empty">ما في خدمات مطابقة حالياً. جرّب مجالاً آخر أو ارجع لاحقاً.</div>';
+ $("serviceGrid").innerHTML=filtered.length?filtered.map(s=>`<article class="service"><span class="chip">${esc(s.category)}</span><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><div class="serviceFoot"><span class="price">${money(s.price)} <small class="muted">سعر مبدئي</small></span><button class="primary" onclick="requestService('${s.id}')">اطلب الخدمة</button></div><div class="muted">مدة التنفيذ: ${esc(s.delivery_days)} يوم</div></article>`).join(""):'<div class="empty">ما في خدمات مطابقة حالياً. جرّب مجالاً آخر أو ارجع لاحقاً.</div>';
 }
 async function publishService(){
  if(!currentUser||currentProfile?.account_type!=="freelancer")return;
