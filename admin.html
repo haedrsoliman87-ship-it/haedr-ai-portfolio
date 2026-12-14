@@ -49,6 +49,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
     <button data-tab="tasks">المهام</button>
     <button data-tab="clients">العملاء</button>
     <button data-tab="portfolio">معرض الأعمال</button>
+    <button data-tab="market">إدارة السوق</button>
   </nav>
 </div></header>
 <main class="wrap">
@@ -124,6 +125,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
   </div>
   <p class="muted">الباقات والأسعار تحتاج تحديداً ومراجعة قبل عرضها على العملاء. العمولة المستهدفة للشركة 10%، لكنها غير مفعّلة كعملية دفع أو محاسبة في هذه النسخة.</p>
 </section>
+<section id="market" class="hidden">
+  <h2>إدارة سوق HAEDR AI</h2>
+  <p class="muted">إدارة الخدمات المنشورة وطلبات المشاريع من قاعدة Supabase.</p>
+  <div class="grid">
+    <div class="card"><h3>الخدمات المنشورة</h3><div id="marketServices" class="muted">جارٍ التحميل...</div></div>
+    <div class="card"><h3>طلبات المشاريع</h3><div id="marketRequests" class="muted">جارٍ التحميل...</div></div>
+  </div>
+</section>
 </main>
 <footer>HAEDR AI · نسخة تجريبية · المهام والعملاء والمشاريع محفوظة محلياً على هذا الجهاز</footer>
 <div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
@@ -154,7 +163,7 @@ async function verifyManager() {
   const { data, error } = await supabaseClient.rpc("is_manager");
   if (error) { await supabaseClient.auth.signOut(); showLogin("تعذر التحقق من صلاحية المدير. تأكد من دالة is_manager وسياسات قاعدة البيانات."); return false; }
   if (data !== true) { await supabaseClient.auth.signOut(); showLogin("هذا الحساب لا يملك صلاحية المدير."); return false; }
-  showApp(); return true;
+  showApp(); loadMarketAdmin(); return true;
 }
 (async function initAuth() {
   if (!window.supabase || !window.supabase.createClient) { showLogin("تعذر تحميل مكتبة Supabase. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة."); return; }
@@ -173,6 +182,25 @@ loginForm.addEventListener("submit", async (event) => {
   loginBtn.disabled = false; loginBtn.textContent = "تسجيل الدخول";
 });
 document.getElementById("logoutBtn").addEventListener("click", async () => { if (supabaseClient) await supabaseClient.auth.signOut(); showLogin("تم تسجيل الخروج."); });
+async function loadMarketAdmin(){
+ if(!supabaseClient)return;
+ const [sr,rr]=await Promise.all([
+  supabaseClient.from("marketplace_services").select("id,title,category,price,status,owner_id").order("created_at",{ascending:false}).limit(100),
+  supabaseClient.from("marketplace_requests").select("id,details,status,created_at,service_id,client_id,freelancer_id").order("created_at",{ascending:false}).limit(100)
+ ]);
+ const se=document.getElementById("marketServices"), re=document.getElementById("marketRequests");
+ if(se) se.innerHTML=sr.error?'<p class="muted">تعذر تحميل الخدمات. نفّذ إعداد قاعدة البيانات أولاً.</p>':(sr.data||[]).length?sr.data.map(x=>'<div class="task"><div><b>'+esc(x.title)+'</b><div class="muted">'+esc(x.category)+' · '+esc(x.price)+' · '+esc(x.status)+'</div></div><div><button class="btn" onclick="setMarketServiceStatus(\''+x.id+'\',\'paused\')">إيقاف</button> <button class="btn" onclick="setMarketServiceStatus(\''+x.id+'\',\'active\')">تفعيل</button></div></div>').join(""):'لا توجد خدمات بعد.';
+ if(re) re.innerHTML=rr.error?'<p class="muted">تعذر تحميل الطلبات.</p>':(rr.data||[]).length?rr.data.map(x=>'<div class="task"><div><b>طلب مشروع</b><div class="muted">'+esc(x.details)+' · '+esc(x.status)+'</div></div><div><button class="btn" onclick="setMarketRequestStatus(\''+x.id+'\',\'accepted\')">قبول</button> <button class="btn" onclick="setMarketRequestStatus(\''+x.id+'\',\'declined\')">رفض</button></div></div>').join(""):'لا توجد طلبات بعد.';
+}
+async function setMarketServiceStatus(id,status){
+ const {error}=await supabaseClient.from("marketplace_services").update({status}).eq("id",id);
+ if(error){alert("تعذر تحديث الخدمة: "+error.message);return} await loadMarketAdmin();
+}
+async function setMarketRequestStatus(id,status){
+ const {error}=await supabaseClient.from("marketplace_requests").update({status}).eq("id",id);
+ if(error){alert("تعذر تحديث الطلب: "+error.message);return} await loadMarketAdmin();
+}
+
 </script>
 <script>
 const staff=[
