@@ -48,11 +48,11 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 </div>
 <div id="dashboard" class="hidden">
 <div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h3 id="welcomeName" style="margin:0"></h3><div id="accountTypeLabel" class="muted"></div></div><button onclick="logout()">تسجيل الخروج</button></div><div id="profileMsg" class="success"></div></div>
-<div id="clientTools" class="panel hidden" style="margin-top:14px"><h3>اعرض منتجات مشروعك</h3><div class="authGrid"><div><label>اسم المنتج</label><input id="productTitle" maxlength="120" placeholder="مثلاً: إكسسوارات يدوية"></div><div><label>السعر</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="السعر"></div></div><label>وصف المنتج</label><textarea id="productDescription" maxlength="3000" placeholder="اكتب تفاصيل المنتج ومميزاته..."></textarea><label>رابط صورة المنتج (اختياري)</label><input id="productImage" type="url" placeholder="https://..."><button class="primary" onclick="publishProduct()">نشر المنتج</button><div id="productMsg" class="success"></div></div>
+<div id="clientTools" class="panel hidden" style="margin-top:14px"><h3>اعرض منتجات مشروعك</h3><div class="authGrid"><div><label>اسم المنتج</label><input id="productTitle" maxlength="120" placeholder="مثلاً: إكسسوارات يدوية"></div><div><label>السعر</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="السعر"></div><div><label>عملة السعر</label><select id="productCurrency"><option value="USD">USD · دولار</option><option value="EUR">EUR · يورو</option><option value="GBP">GBP · جنيه</option><option value="TRY">TRY · ليرة تركية</option><option value="AED">AED · درهم</option><option value="SAR">SAR · ريال</option></select></div><div><label>بلد البائع</label><input id="sellerCountry" maxlength="80" placeholder="مثلاً: المملكة المتحدة"></div></div><label>وصف المنتج</label><textarea id="productDescription" maxlength="3000" placeholder="اكتب تفاصيل المنتج ومميزاته..."></textarea><label>رابط صورة المنتج (اختياري)</label><input id="productImage" type="url" placeholder="https://..."><button class="primary" onclick="publishProduct()">نشر المنتج</button><div id="productMsg" class="success"></div></div>
 <div id="freelancerTools" class="hidden">
 <div class="panel" style="margin-top:14px"><h3>انشر خدمة جديدة</h3><div class="authGrid"><div><label>عنوان الخدمة</label><input id="serviceTitle" placeholder="مثلاً: تصميم هوية بصرية لمشروعك"></div><div><label>المجال</label><select id="serviceCategory"><option>تصميم</option><option>كتابة ومحتوى</option><option>ترجمة</option><option>برمجة وتطوير</option><option>تسويق</option><option>أعمال وخدمات أخرى</option></select></div></div><label>وصف الخدمة</label><textarea id="serviceDescription" placeholder="اشرح ماذا تقدم وما الذي سيحصل عليه العميل..."></textarea><div class="authGrid"><div><label>السعر المبدئي (رقم فقط)</label><input id="servicePrice" type="number" min="0" step="0.01" placeholder="مثلاً 25"></div><div><label>مدة التنفيذ بالأيام</label><input id="serviceDays" type="number" min="1" max="365" value="3"></div></div><button class="primary" onclick="publishService()">نشر الخدمة</button><div id="publishMsg" class="success"></div></div>
 </div>
-<div class="dash" style="margin-top:14px"><div class="panel"><h3>منتجاتي</h3><div id="myProducts" class="muted">لا توجد منتجات منشورة.</div></div><div class="panel"><h3>طلبات المشاريع</h3><div id="requestsList" class="muted">لا توجد طلبات بعد.</div></div><div class="panel"><h3>خدماتي</h3><div id="myServices" class="muted">لا توجد خدمات منشورة.</div></div></div>
+<div class="dash" style="margin-top:14px"><div class="panel"><h3>منتجاتي</h3><div id="myProducts" class="muted">لا توجد منتجات منشورة.</div></div><div class="panel"><h3>طلبات شراء المنتجات</h3><div id="productOrders" class="muted">لا توجد طلبات شراء بعد.</div></div><div class="panel"><h3>طلبات المشاريع</h3><div id="requestsList" class="muted">لا توجد طلبات بعد.</div></div><div class="panel"><h3>خدماتي</h3><div id="myServices" class="muted">لا توجد خدمات منشورة.</div></div></div>
 </div>
 </section>
 <section><div class="notice">تنبيه: هذه نسخة أولية للعرض ونشر الخدمات وطلبات التواصل فقط. لا يوجد دفع إلكتروني أو ضمان أموال أو نظام نزاعات حالياً. لا تشارك كلمات المرور أو بياناتك المالية، وأي اتفاق أو تعامل مدفوع يحتاج إشراف شخص بالغ ومراجعة مناسبة قبل إطلاقه.</div></section>
@@ -124,14 +124,14 @@ function renderAuth(){
 }
 async function loadProducts(){
  if(!currentUser){products=[];return}
- const {data,error}=await db.from("marketplace_products").select("id,owner_id,title,description,price,image_url,created_at").eq("status","active").order("created_at",{ascending:false}).limit(60);
+ const {data,error}=await db.from("marketplace_products").select("id,owner_id,title,description,price,image_url,currency,seller_country,created_at").eq("status","active").order("created_at",{ascending:false}).limit(60);
  if(error){$("productGrid").innerHTML='<div class="empty">تعذر تحميل المنتجات. تأكد من تحديث قاعدة البيانات.</div>';return}
  products=data||[];renderProducts();
 }
 function renderProducts(){
  const grid=$("productGrid");if(!grid)return;
  $("productStatus").textContent="عرض "+products.length+" منتج";
- grid.innerHTML=products.length?products.map(p=>{const image=validImageUrl(p.image_url);return '<article class="service">'+(image?'<img class="productImage" loading="lazy" src="'+esc(image)+'" alt="'+esc(p.title)+'" onerror="this.remove()">':'')+'<span class="chip">منتج</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="serviceFoot"><span class="price">'+money(p.price)+' <small class="muted">السعر</small></span></div></article>'}).join(""):'<div class="empty">لا توجد منتجات منشورة حالياً.</div>';
+ grid.innerHTML=products.length?products.map(p=>{const image=validImageUrl(p.image_url);return '<article class="service">'+(image?'<img class="productImage" loading="lazy" src="'+esc(image)+'" alt="'+esc(p.title)+'" onerror="this.remove()">':'')+'<span class="chip">منتج</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="serviceFoot"><span class="price">'+money(p.price)+' '+esc(p.currency||'USD')+' <small class="muted">السعر</small></span><button class="primary" onclick="orderProduct(\''+p.id+'\')">اطلب المنتج</button></div><div class="muted">بلد البائع: '+esc(p.seller_country||'غير محدد')+'</div></article>'}).join(""):'<div class="empty">لا توجد منتجات منشورة حالياً.</div>';
 }
 function validImageUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
 async function publishProduct(){
@@ -139,10 +139,18 @@ async function publishProduct(){
  const title=$("productTitle").value.trim(),description=$("productDescription").value.trim(),price=Number($("productPrice").value),image=validImageUrl($("productImage").value.trim());
  if(title.length<2||description.length<5||!Number.isFinite(price)||price<0){msg("productMsg","أدخل اسم المنتج ووصفاً واضحاً وسعراً صحيحاً.",true);return}
  if($("productImage").value.trim()&&!image){msg("productMsg","رابط الصورة غير صالح. استخدم رابطاً يبدأ بـ https://",true);return}
- const {error}=await db.from("marketplace_products").insert({owner_id:currentUser.id,title,description,price,image_url:image||null,status:"active"});
+ const currency=$("productCurrency").value,country=$("sellerCountry").value.trim();if(!country){msg("productMsg","اكتب بلد البائع حتى يعرف المشتري خيارات التوصيل.",true);return}const {error}=await db.from("marketplace_products").insert({owner_id:currentUser.id,title,description,price,image_url:image||null,currency,seller_country:country,status:"active"});
  if(error){msg("productMsg","تعذر نشر المنتج: "+error.message,true);return}
- $("productTitle").value="";$("productDescription").value="";$("productPrice").value="";$("productImage").value="";
+ $("productTitle").value="";$("productDescription").value="";$("productPrice").value="";$("productImage").value="";$("sellerCountry").value="";
  msg("productMsg","تم نشر المنتج.");await Promise.all([loadProducts(),loadMyData()]);
+}
+async function orderProduct(productId){
+ if(!currentUser){go("account");msg("loginMsg","سجّل الدخول أولاً حتى تطلب المنتج.",true);return}
+ const p=products.find(x=>x.id===productId);if(!p||p.owner_id===currentUser.id){alert("لا يمكنك طلب منتجك الخاص.");return}
+ const qty=Number(prompt("كم قطعة تريد؟","1"));if(!Number.isInteger(qty)||qty<1||qty>99)return;
+ const {error}=await db.from("marketplace_product_orders").insert({product_id:p.id,buyer_id:currentUser.id,seller_id:p.owner_id,quantity:qty,unit_price:p.price,currency:p.currency||"USD",status:"pending_payment"});
+ if(error){alert("تعذر تسجيل طلب الشراء. تأكد من تشغيل تحديث قاعدة البيانات.");return}
+ alert("تم تسجيل طلبك مبدئياً. لم يتم تحصيل أي مبلغ؛ الدفع غير مفعّل حالياً.");await loadMyData();
 }
 async function loadServices(){
  if(!currentUser){services=[];$("serviceGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة الخدمات.</div>';return}
@@ -185,13 +193,14 @@ async function loadMyData(){
  if(!currentUser)return;
  const isFree=currentProfile?.account_type==="freelancer";
  const col=isFree?"freelancer_id":"client_id";
- const [reqRes,svcRes,prodRes]=await Promise.all([
+ const [reqRes,svcRes,prodRes,orderRes]=await Promise.all([
   db.from("marketplace_requests").select("id,details,status,created_at,service_id").eq(col,currentUser.id).order("created_at",{ascending:false}),
   db.from("marketplace_services").select("id,title,category,status,price").eq("owner_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("marketplace_products").select("id,title,status,price").eq("owner_id",currentUser.id).order("created_at",{ascending:false})
+  db.from("marketplace_products").select("id,title,status,price,currency").eq("owner_id",currentUser.id).order("created_at",{ascending:false}),
+  db.from("marketplace_product_orders").select("id,product_id,buyer_id,seller_id,quantity,unit_price,currency,status,created_at").or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id).order("created_at",{ascending:false})
  ]);
  $("requestsList").innerHTML=reqRes.error?'<div class="muted">تعذر تحميل الطلبات.</div>':(reqRes.data||[]).length?reqRes.data.map(r=>`<div class="item"><b>طلب مشروع</b><div class="muted">${esc(r.details)}</div><span class="chip">${esc(r.status)}</span>${isFree&&r.status==="pending"?` <button onclick="setRequestStatus('${r.id}','accepted')">قبول الطلب</button> <button onclick="setRequestStatus('${r.id}','declined')">اعتذار</button>`:""}</div>`).join(""):'لا توجد طلبات بعد.';
- $("myProducts").innerHTML=prodRes.error?'<div class="muted">تعذر تحميل المنتجات.</div>':(prodRes.data||[]).length?prodRes.data.map(p=>'<div class="item"><b>'+esc(p.title)+'</b><div class="muted">'+money(p.price)+' · '+esc(p.status)+'</div></div>').join(""):'لا توجد منتجات منشورة.';
+ $("productOrders").innerHTML=orderRes.error?'<div class="muted">تعذر تحميل طلبات الشراء. شغّل تحديث قاعدة البيانات.</div>':(orderRes.data||[]).length?orderRes.data.map(o=>'<div class="item"><b>طلب '+(o.buyer_id===currentUser.id?'شراء':'بيع')+'</b><div class="muted">'+o.quantity+' × '+money(o.unit_price)+' '+esc(o.currency)+' · '+esc(o.status)+'</div></div>').join(""):'لا توجد طلبات شراء بعد.';$("myProducts").innerHTML=prodRes.error?'<div class="muted">تعذر تحميل المنتجات.</div>':(prodRes.data||[]).length?prodRes.data.map(p=>'<div class="item"><b>'+esc(p.title)+'</b><div class="muted">'+money(p.price)+' · '+esc(p.status)+'</div></div>').join(""):'لا توجد منتجات منشورة.';
  $("myServices").innerHTML=svcRes.error?'<div class="muted">تعذر تحميل الخدمات.</div>':(svcRes.data||[]).length?svcRes.data.map(s=>`<div class="item"><b>${esc(s.title)}</b><div class="muted">${esc(s.category)} · ${money(s.price)} · ${esc(s.status)}</div></div>`).join(""):'لا توجد خدمات منشورة.';
 }
 async function setRequestStatus(id,status){
