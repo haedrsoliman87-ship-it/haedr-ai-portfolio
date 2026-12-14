@@ -295,6 +295,12 @@ create trigger on_auth_user_created_marketplace
 after insert on auth.users
 for each row execute function public.create_marketplace_profile();
 
+-- Backfill profiles for accounts that existed before this schema was installed.
+insert into public.marketplace_profiles (user_id, display_name, account_type)
+select u.id, coalesce(nullif(u.raw_user_meta_data->>'display_name',''), split_part(u.email, '@', 1), 'مستخدم جديد'), case when u.raw_user_meta_data->>'account_type' = 'freelancer' then 'freelancer' else 'client' end
+from auth.users u
+on conflict (user_id) do nothing;
+
 create index if not exists marketplace_products_active_created_idx
   on public.marketplace_products (status, created_at desc);
 create index if not exists marketplace_services_active_created_idx
