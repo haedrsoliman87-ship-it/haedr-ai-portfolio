@@ -24,6 +24,14 @@ create table if not exists public.marketplace_services (
   created_at timestamptz not null default now()
 );
 
+alter table public.marketplace_services
+  add column if not exists currency text not null default 'USD';
+alter table public.marketplace_services
+  drop constraint if exists marketplace_services_currency_check;
+alter table public.marketplace_services
+  add constraint marketplace_services_currency_check
+  check (currency ~ '^[A-Z]{3}$');
+
 create table if not exists public.marketplace_requests (
   id uuid primary key default gen_random_uuid(),
   service_id uuid not null references public.marketplace_services(id) on delete cascade,
