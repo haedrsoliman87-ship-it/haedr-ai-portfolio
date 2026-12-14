@@ -132,8 +132,8 @@ async function loadMyData(){
   db.from("marketplace_requests").select("id,details,status,created_at,service_id").eq(col,currentUser.id).order("created_at",{ascending:false}),
   db.from("marketplace_services").select("id,title,category,status,price").eq("owner_id",currentUser.id).order("created_at",{ascending:false})
  ]);
- $("requestsList").innerHTML=reqRes.error?'<div class="muted">تعذر تحميل الطلبات.</div>':(reqRes.data||[]).length?reqRes.data.map(r=>'<div class="item"><b>طلب مشروع</b><div class="muted">'+esc(r.details)+'</div><span class="chip">'+esc(r.status)+'</span>'+(isFree&&r.status==="pending"?' <button onclick="setRequestStatus(\''+r.id+'\',\'accepted\')">قبول الطلب</button> <button onclick="setRequestStatus(\''+r.id+'\',\'declined\')">اعتذار</button>':'')+'</div>').join(""):'لا توجد طلبات بعد.';
- $("myServices").innerHTML=svcRes.error?'<div class="muted">تعذر تحميل الخدمات.</div>':(svcRes.data||[]).length?svcRes.data.map(s=>'<div class="item"><b>'+esc(s.title)+'</b><div class="muted">'+esc(s.category)+' · '+money(s.price)+' · '+esc(s.status)+'</div></div>').join(""):'لا توجد خدمات منشورة.';
+ $("requestsList").innerHTML=reqRes.error?'<div class="muted">تعذر تحميل الطلبات.</div>':(reqRes.data||[]).length?reqRes.data.map(r=>`<div class="item"><b>طلب مشروع</b><div class="muted">${esc(r.details)}</div><span class="chip">${esc(r.status)}</span>${isFree&&r.status==="pending"?` <button onclick="setRequestStatus('${r.id}','accepted')">قبول الطلب</button> <button onclick="setRequestStatus('${r.id}','declined')">اعتذار</button>`:""}</div>`).join(""):'لا توجد طلبات بعد.';
+ $("myServices").innerHTML=svcRes.error?'<div class="muted">تعذر تحميل الخدمات.</div>':(svcRes.data||[]).length?svcRes.data.map(s=>`<div class="item"><b>${esc(s.title)}</b><div class="muted">${esc(s.category)} · ${money(s.price)} · ${esc(s.status)}</div></div>`).join(""):'لا توجد خدمات منشورة.';
 }
 async function setRequestStatus(id,status){
  const {error}=await db.from("marketplace_requests").update({status}).eq("id",id);
