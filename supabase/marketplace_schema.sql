@@ -36,8 +36,10 @@ alter table public.marketplace_profiles enable row level security;
 alter table public.marketplace_services enable row level security;
 alter table public.marketplace_requests enable row level security;
 
-grant select, insert, update on public.marketplace_profiles to authenticated;
-grant select, insert, update, delete on public.marketplace_services to authenticated;
+grant select on public.marketplace_profiles to anon, authenticated;
+grant insert, update on public.marketplace_profiles to authenticated;
+grant select on public.marketplace_services to anon, authenticated;
+grant insert, update, delete on public.marketplace_services to authenticated;
 grant select, insert, update on public.marketplace_requests to authenticated;
 
 drop policy if exists "Public can view marketplace profiles" on public.marketplace_profiles;
@@ -71,6 +73,7 @@ drop policy if exists "Clients create requests for active services" on public.ma
 create policy "Clients create requests for active services" on public.marketplace_requests
 for insert to authenticated with check (
   client_id = (select auth.uid())
+  and client_id <> freelancer_id
   and exists (
     select 1 from public.marketplace_services s
     where s.id = service_id and s.owner_id = freelancer_id and s.status = 'active'
