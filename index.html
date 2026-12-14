@@ -104,10 +104,15 @@ async function login(){
  try{
   const {data,error}=await db.auth.signInWithPassword({email,password});
   if(error){msg("loginMsg","تعذر تسجيل الدخول: "+error.message,true);return}
-  if(!data?.session){msg("loginMsg","تم التحقق لكن لم تصل جلسة دخول. جرّب مرة ثانية أو تحقق من تأكيد البريد.",true);return}
+  if(!data?.session||!data?.user){msg("loginMsg","تم التحقق لكن لم تصل جلسة دخول. جرّب مرة ثانية أو تحقق من تأكيد البريد.",true);return}
+  currentUser=data.user;
+  currentProfile={user_id:data.user.id,display_name:data.user.user_metadata?.display_name||data.user.email?.split("@")[0]||"حسابي",account_type:["freelancer","client"].includes(data.user.user_metadata?.account_type)?data.user.user_metadata.account_type:"client"};
+  renderAuth();
+  msg("profileMsg","تم تسجيل الدخول. عم نجهّز حسابك...");
+  go("account");
   await loadAccount();
-  if(currentUser){msg("profileMsg","تم تسجيل الدخول بنجاح.");go("account")}
-  else{msg("loginMsg","تم تسجيل الدخول، لكن تعذر تحميل بيانات الحساب. حدّث الصفحة وحاول مجدداً.",true)}
+  renderAuth();
+  msg("profileMsg","أهلاً بك! تم تسجيل الدخول بنجاح.");
  }catch(e){msg("loginMsg","صار خطأ أثناء تسجيل الدخول: "+(e?.message||"تحقق من اتصال الإنترنت وحاول مجدداً."),true)}
  finally{button.disabled=false;button.textContent="دخول"}
 }
@@ -130,6 +135,9 @@ async function loadAccount(){
 }
 function renderAuth(){
  const signed=!!currentUser;
+ $("publicHome").classList.toggle("hidden",signed);
+ $("authArea").classList.toggle("hidden",signed);
+ $("dashboard").classList.toggle("hidden",!signed);
  $("privateMarketplace").classList.toggle("hidden",!signed);
  $("servicesNav").classList.toggle("hidden",!signed);$("productsNav").classList.toggle("hidden",!signed);$("accountNav").classList.toggle("hidden",!signed);
  $("authArea").classList.toggle("hidden",signed);$("dashboard").classList.toggle("hidden",!signed);
