@@ -168,8 +168,8 @@ create table if not exists public.marketplace_product_orders (
   quantity integer not null check (quantity between 1 and 99),
   unit_price numeric(12,2) not null check (unit_price >= 0),
   currency text not null check (currency in ('USD','EUR','GBP','TRY','AED','SAR')),
-  status text not null default 'pending_payment'
-    check (status in ('pending_payment','accepted','rejected','fulfilled','cancelled')),
+  status text not null default 'requested'
+    check (status in ('requested','accepted','rejected','fulfilled','cancelled')),
   created_at timestamptz not null default now(),
   constraint marketplace_product_orders_different_users check (buyer_id <> seller_id)
 );
@@ -188,7 +188,7 @@ create policy "Buyers create product purchase requests" on public.marketplace_pr
 for insert to authenticated
 with check (
   buyer_id = (select auth.uid())
-  and status = 'pending_payment'
+  and status = 'requested'
   and exists (
     select 1 from public.marketplace_products p
     where p.id = product_id
