@@ -57,7 +57,10 @@ create policy "Public view active services and owners view own" on public.market
 for select to anon, authenticated using (status = 'active' or owner_id = (select auth.uid()) or public.is_manager());
 drop policy if exists "Freelancers create own services" on public.marketplace_services;
 create policy "Freelancers create own services" on public.marketplace_services
-for insert to authenticated with check (owner_id = (select auth.uid()));
+for insert to authenticated with check (
+  owner_id = (select auth.uid())
+  and exists (select 1 from public.marketplace_profiles p where p.user_id = (select auth.uid()) and p.account_type = 'freelancer')
+);
 drop policy if exists "Owners or manager update services" on public.marketplace_services;
 create policy "Owners or manager update services" on public.marketplace_services
 for update to authenticated using (owner_id = (select auth.uid()) or public.is_manager())
