@@ -96,19 +96,36 @@ async function signup(){
 }
 async function login(){
  const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
- const {error}=await db.auth.signInWithPassword({email,password});
- if(error){msg("loginMsg",error.message,true);return}
- await loadAccount();
+ const button=document.querySelector('#loginPassword').closest('.panel').querySelector('button.primary');
+ if(!email||!password){msg("loginMsg","اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);return}
+ button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
+ msg("loginMsg","عم نتحقق من بيانات الحساب...");
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){msg("loginMsg","تعذر تسجيل الدخول: "+error.message,true);return}
+  if(!data?.session){msg("loginMsg","تم التحقق لكن لم تصل جلسة دخول. جرّب مرة ثانية أو تحقق من تأكيد البريد.",true);return}
+  await loadAccount();
+  if(currentUser){msg("profileMsg","تم تسجيل الدخول بنجاح.");go("account")}
+  else{msg("loginMsg","تم تسجيل الدخول، لكن تعذر تحميل بيانات الحساب. حدّث الصفحة وحاول مجدداً.",true)}
+ }catch(e){msg("loginMsg","صار خطأ أثناء تسجيل الدخول: "+(e?.message||"تحقق من اتصال الإنترنت وحاول مجدداً."),true)}
+ finally{button.disabled=false;button.textContent="دخول"}
 }
 async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;services=[];products=[];renderAuth();$("serviceGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة الخدمات.</div>';$("productGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة المنتجات.</div>';}
 async function loadAccount(){
- const {data:{user}}=await db.auth.getUser();currentUser=user;
- if(!user){renderAuth();return}
+ const {data:{user},error:userError}=await db.auth.getUser();
+ if(userError)throw userError;
+ currentUser=user;
+ if(!user){currentProfile=null;renderAuth();return}
  const meta=user.user_metadata||{};
- const profile={user_id:user.id,display_name:meta.display_name||user.email.split("@")[0],account_type:["freelancer","client"].includes(meta.account_type)?meta.account_type:"client"};
- const {data,error}=await db.from("marketplace_profiles").upsert(profile,{onConflict:"user_id"}).select().single();
- if(error){msg("profileMsg","تعذر تحميل ملف الحساب: "+error.message,true);return}
- currentProfile=data;renderAuth();await Promise.all([loadMyData(),loadServices(),loadProducts()]);
+ const fallback={user_id:user.id,display_name:meta.display_name||user.email?.split("@")[0]||"حسابي",account_type:["freelancer","client"].includes(meta.account_type)?meta.account_type:"client"};
+ currentProfile=fallback;
+ renderAuth();
+ try{
+  const {data,error}=await db.from("marketplace_profiles").upsert(fallback,{onConflict:"user_id"}).select().single();
+  if(error){msg("profileMsg","تم تسجيل الدخول، لكن إعداد ملف الحساب يحتاج مراجعة قاعدة البيانات: "+error.message,true)}
+  else{currentProfile=data;renderAuth();msg("profileMsg","تم تسجيل الدخول بنجاح.")}
+ }catch(e){msg("profileMsg","تم تسجيل الدخول، لكن تعذر حفظ ملف الحساب: "+(e?.message||"خطأ غير معروف"),true)}
+ await Promise.allSettled([loadMyData(),loadServices(),loadProducts()]);
 }
 function renderAuth(){
  const signed=!!currentUser;
