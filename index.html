@@ -34,6 +34,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="filters"><input id="searchBox" placeholder="ابحث عن خدمة أو مهارة..." oninput="renderServices()"><select id="categoryFilter" onchange="renderServices()"><option value="">كل المجالات</option><option>تصميم</option><option>كتابة ومحتوى</option><option>ترجمة</option><option>برمجة وتطوير</option><option>تسويق</option><option>أعمال وخدمات أخرى</option></select></div>
 <div id="serviceStatus" class="searchStatus" aria-live="polite">عم نحمّل أحدث الخدمات...</div><div id="serviceGrid" class="grid"><div class="empty">جارٍ تحميل الخدمات...</div></div>
 </section>
+</div>
 <section id="account">
 <div class="sectionHead"><div><h2>حسابك على HAEDR AI</h2><div class="muted">سجل كـ مستقل أو صاحب مشروع.</div></div><span id="userBadge" class="chip">زائر</span></div>
 <div id="authArea" class="authGrid">
@@ -48,7 +49,6 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <div class="dash" style="margin-top:14px"><div class="panel"><h3>طلبات المشاريع</h3><div id="requestsList" class="muted">لا توجد طلبات بعد.</div></div><div class="panel"><h3>خدماتي</h3><div id="myServices" class="muted">لا توجد خدمات منشورة.</div></div></div>
 </div>
 </section>
-</div>
 <section><div class="notice">تنبيه: هذه نسخة أولية للعرض ونشر الخدمات وطلبات التواصل فقط. لا يوجد دفع إلكتروني أو ضمان أموال أو نظام نزاعات حالياً. لا تشارك كلمات المرور أو بياناتك المالية، وأي اتفاق أو تعامل مدفوع يحتاج إشراف شخص بالغ ومراجعة مناسبة قبل إطلاقه.</div></section>
 <div id="requestModal" class="modalShade hidden" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><div class="modalCard"><h2 id="requestTitle">اطلب الخدمة</h2><p id="requestServiceName" class="muted"></p><label for="requestDetails">تفاصيل طلبك</label><textarea id="requestDetails" placeholder="اشرح شو المطلوب والنتيجة اللي بتتوقعها..."></textarea><div id="requestMsg" class="error" aria-live="polite"></div><div class="modalActions"><button class="primary" onclick="submitServiceRequest()">إرسال الطلب</button><button onclick="closeRequestModal()">إلغاء</button></div></div></div>
 </main>
