@@ -158,7 +158,7 @@ alter table public.marketplace_products
   drop constraint if exists marketplace_products_currency_check;
 alter table public.marketplace_products
   add constraint marketplace_products_currency_check
-  check (currency ~ '^[A-Z]{3};
+  check (currency ~ '^[A-Z]{3}$');
 
 create table if not exists public.marketplace_product_orders (
   id uuid primary key default gen_random_uuid(),
