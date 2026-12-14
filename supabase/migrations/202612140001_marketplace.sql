@@ -216,10 +216,10 @@ for each row execute function public.enforce_marketplace_roles();
 
 drop trigger if exists marketplace_request_role_guard on public.marketplace_requests;
 create trigger marketplace_request_role_guard
-before insert or update on public.marketplace_requests
+before insert on public.marketplace_requests
 for each row execute function public.enforce_marketplace_roles();
 
 drop trigger if exists marketplace_order_role_guard on public.marketplace_product_orders;
 create trigger marketplace_order_role_guard
-before insert or update on public.marketplace_product_orders
+before insert on public.marketplace_product_orders
 for each row execute function public.enforce_marketplace_roles();
