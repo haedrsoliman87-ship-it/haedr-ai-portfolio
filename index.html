@@ -187,7 +187,6 @@ async function publishService(){
 let selectedServiceId=null;
 function requestService(serviceId){
  if(!currentUser){go("account");msg("loginMsg","سجّل الدخول أولاً حتى ترسل طلب مشروع.",true);return}
- if(currentProfile?.account_type!=="client"){alert("إرسال الطلبات متاح لحساب صاحب المشروع.");return}
  const service=services.find(s=>s.id===serviceId);if(!service)return;
  selectedServiceId=serviceId;$("requestServiceName").textContent=service.title;$("requestDetails").value="";msg("requestMsg","");$("requestModal").classList.remove("hidden");$("requestDetails").focus();
 }
