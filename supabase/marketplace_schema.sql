@@ -158,7 +158,7 @@ alter table public.marketplace_products
   drop constraint if exists marketplace_products_currency_check;
 alter table public.marketplace_products
   add constraint marketplace_products_currency_check
-  check (currency in ('USD','EUR','GBP','TRY','AED','SAR'));
+  check (currency ~ '^[A-Z]{3};
 
 create table if not exists public.marketplace_product_orders (
   id uuid primary key default gen_random_uuid(),
@@ -168,6 +168,105 @@ create table if not exists public.marketplace_product_orders (
   quantity integer not null check (quantity between 1 and 99),
   unit_price numeric(12,2) not null check (unit_price >= 0),
   currency text not null check (currency in ('USD','EUR','GBP','TRY','AED','SAR')),
+  status text not null default 'requested'
+    check (status in ('requested','accepted','rejected','fulfilled','cancelled')),
+  created_at timestamptz not null default now(),
+  constraint marketplace_product_orders_different_users check (buyer_id <> seller_id)
+);
+
+alter table public.marketplace_product_orders
+  drop constraint if exists marketplace_product_orders_currency_check;
+alter table public.marketplace_product_orders
+  add constraint marketplace_product_orders_currency_check
+  check (currency ~ '^[A-Z]{3}$');
+
+alter table public.marketplace_product_orders enable row level security;
+revoke all on public.marketplace_product_orders from anon;
+grant select, insert, update on public.marketplace_product_orders to authenticated;
+
+drop policy if exists "Buyer or seller view product orders" on public.marketplace_product_orders;
+create policy "Buyer or seller view product orders" on public.marketplace_product_orders
+for select to authenticated
+using (buyer_id = (select auth.uid()) or seller_id = (select auth.uid()) or public.is_manager());
+
+drop policy if exists "Buyers create product purchase requests" on public.marketplace_product_orders;
+create policy "Buyers create product purchase requests" on public.marketplace_product_orders
+for insert to authenticated
+with check (
+  buyer_id = (select auth.uid())
+  and status = 'requested'
+  and exists (
+    select 1 from public.marketplace_products p
+    where p.id = product_id
+      and p.owner_id = seller_id
+      and p.status = 'active'
+      and p.price = unit_price
+      and p.currency = currency
+  )
+);
+
+drop policy if exists "Sellers update their product orders" on public.marketplace_product_orders;
+create policy "Sellers update their product orders" on public.marketplace_product_orders
+for update to authenticated
+using (seller_id = (select auth.uid()) or public.is_manager())
+with check (seller_id = (select auth.uid()) or public.is_manager());
+
+create index if not exists marketplace_product_orders_buyer_created_idx
+  on public.marketplace_product_orders (buyer_id, created_at desc);
+create index if not exists marketplace_product_orders_seller_created_idx
+  on public.marketplace_product_orders (seller_id, created_at desc);
+);
+
+create table if not exists public.marketplace_product_orders (
+  id uuid primary key default gen_random_uuid(),
+  product_id uuid not null references public.marketplace_products(id) on delete restrict,
+  buyer_id uuid not null references auth.users(id) on delete cascade,
+  seller_id uuid not null references auth.users(id) on delete cascade,
+  quantity integer not null check (quantity between 1 and 99),
+  unit_price numeric(12,2) not null check (unit_price >= 0),
+  currency text not null check (currency ~ '^[A-Z]{3},
+  status text not null default 'requested'
+    check (status in ('requested','accepted','rejected','fulfilled','cancelled')),
+  created_at timestamptz not null default now(),
+  constraint marketplace_product_orders_different_users check (buyer_id <> seller_id)
+);
+
+alter table public.marketplace_product_orders enable row level security;
+revoke all on public.marketplace_product_orders from anon;
+grant select, insert, update on public.marketplace_product_orders to authenticated;
+
+drop policy if exists "Buyer or seller view product orders" on public.marketplace_product_orders;
+create policy "Buyer or seller view product orders" on public.marketplace_product_orders
+for select to authenticated
+using (buyer_id = (select auth.uid()) or seller_id = (select auth.uid()) or public.is_manager());
+
+drop policy if exists "Buyers create product purchase requests" on public.marketplace_product_orders;
+create policy "Buyers create product purchase requests" on public.marketplace_product_orders
+for insert to authenticated
+with check (
+  buyer_id = (select auth.uid())
+  and status = 'requested'
+  and exists (
+    select 1 from public.marketplace_products p
+    where p.id = product_id
+      and p.owner_id = seller_id
+      and p.status = 'active'
+      and p.price = unit_price
+      and p.currency = currency
+  )
+);
+
+drop policy if exists "Sellers update their product orders" on public.marketplace_product_orders;
+create policy "Sellers update their product orders" on public.marketplace_product_orders
+for update to authenticated
+using (seller_id = (select auth.uid()) or public.is_manager())
+with check (seller_id = (select auth.uid()) or public.is_manager());
+
+create index if not exists marketplace_product_orders_buyer_created_idx
+  on public.marketplace_product_orders (buyer_id, created_at desc);
+create index if not exists marketplace_product_orders_seller_created_idx
+  on public.marketplace_product_orders (seller_id, created_at desc);
+),
   status text not null default 'requested'
     check (status in ('requested','accepted','rejected','fulfilled','cancelled')),
   created_at timestamptz not null default now(),
