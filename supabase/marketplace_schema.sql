@@ -1,3 +1,15 @@
+-- Manager authorization is read only from trusted Supabase app_metadata.
+-- Only a trusted administrator/service role should assign app_metadata.role = 'manager'.
+create or replace function public.is_manager()
+returns boolean
+language sql
+stable
+security invoker
+set search_path = ''
+as $
+  select coalesce((select auth.jwt())->'app_metadata'->>'role' = 'manager', false);
+$;
+
 -- HAEDR AI marketplace database schema
 -- Apply this complete script in Supabase SQL Editor.
 -- Payment collection and escrow are intentionally NOT enabled by this schema.
