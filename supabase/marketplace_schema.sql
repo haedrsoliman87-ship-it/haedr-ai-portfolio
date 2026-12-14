@@ -36,15 +36,18 @@ alter table public.marketplace_profiles enable row level security;
 alter table public.marketplace_services enable row level security;
 alter table public.marketplace_requests enable row level security;
 
-grant select on public.marketplace_profiles to anon, authenticated;
+revoke all on public.marketplace_profiles from anon;
+grant select, insert, update on public.marketplace_profiles to authenticated;
 grant insert, update on public.marketplace_profiles to authenticated;
-grant select on public.marketplace_services to anon, authenticated;
+revoke all on public.marketplace_services from anon;
+grant select, insert, update, delete on public.marketplace_services to authenticated;
 grant insert, update, delete on public.marketplace_services to authenticated;
 grant select, insert, update on public.marketplace_requests to authenticated;
 
 drop policy if exists "Public can view marketplace profiles" on public.marketplace_profiles;
-create policy "Public can view marketplace profiles" on public.marketplace_profiles
-for select to anon, authenticated using (true);
+drop policy if exists "Users can view own marketplace profile" on public.marketplace_profiles;
+create policy "Users can view own marketplace profile" on public.marketplace_profiles
+for select to authenticated using (user_id = (select auth.uid()) or public.is_manager());
 drop policy if exists "Users can create own marketplace profile" on public.marketplace_profiles;
 create policy "Users can create own marketplace profile" on public.marketplace_profiles
 for insert to authenticated with check (user_id = (select auth.uid()));
@@ -53,8 +56,9 @@ create policy "Users can update own marketplace profile" on public.marketplace_p
 for update to authenticated using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 drop policy if exists "Public view active services and owners view own" on public.marketplace_services;
-create policy "Public view active services and owners view own" on public.marketplace_services
-for select to anon, authenticated using (status = 'active' or owner_id = (select auth.uid()) or public.is_manager());
+drop policy if exists "Signed-in users view active services" on public.marketplace_services;
+create policy "Signed-in users view active services" on public.marketplace_services
+for select to authenticated using (status = 'active' or owner_id = (select auth.uid()) or public.is_manager());
 drop policy if exists "Freelancers create own services" on public.marketplace_services;
 create policy "Freelancers create own services" on public.marketplace_services
 for insert to authenticated with check (
@@ -110,3 +114,35 @@ drop trigger if exists on_auth_user_created_marketplace on auth.users;
 create trigger on_auth_user_created_marketplace
 after insert on auth.users
 for each row execute procedure public.create_marketplace_profile();
+
+
+-- Products published by business-owner accounts. Visible only to signed-in users.
+create table if not exists public.marketplace_products (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references auth.users(id) on delete cascade,
+  title text not null check (char_length(title) between 2 and 120),
+  description text not null check (char_length(description) between 5 and 3000),
+  price numeric(12,2) not null default 0 check (price >= 0),
+  image_url text,
+  status text not null default 'active' check (status in ('active','paused','removed')),
+  created_at timestamptz not null default now()
+);
+alter table public.marketplace_products enable row level security;
+revoke all on public.marketplace_products from anon;
+grant select, insert, update, delete on public.marketplace_products to authenticated;
+
+drop policy if exists "Signed-in users view active products" on public.marketplace_products;
+create policy "Signed-in users view active products" on public.marketplace_products
+for select to authenticated using (status = 'active' or owner_id = (select auth.uid()) or public.is_manager());
+drop policy if exists "Business owners create own products" on public.marketplace_products;
+create policy "Business owners create own products" on public.marketplace_products
+for insert to authenticated with check (
+  owner_id = (select auth.uid())
+  and exists (select 1 from public.marketplace_profiles p where p.user_id = (select auth.uid()) and p.account_type = 'client')
+);
+drop policy if exists "Owners or manager update products" on public.marketplace_products;
+create policy "Owners or manager update products" on public.marketplace_products
+for update to authenticated using (owner_id = (select auth.uid()) or public.is_manager())
+with check (owner_id = (select auth.uid()) or public.is_manager());
+drop policy if exists "Owners or manager delete products" on public.marketplace_products
+for delete to authenticated using (owner_id = (select auth.uid()) or public.is_manager());
