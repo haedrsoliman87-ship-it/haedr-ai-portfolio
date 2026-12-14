@@ -20,7 +20,7 @@ footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-s
 <button class="btn" onclick="go('services')">تصفح الخدمات</button>
 <button class="btn" onclick="go('account')">حسابي</button>
 <button class="btn primary" id="authToggle" onclick="go('account')">دخول / تسجيل</button>
-<a class="btn" href="./admin.html" id="adminLink" style="display:none;text-decoration:none">لوحة المدير</a>
+<a class="btn" href="./admin.html" id="adminLink" style="text-decoration:none">لوحة المدير</a>
 </nav></div></header>
 <main class="wrap">
 <div class="hero">
@@ -92,7 +92,7 @@ function renderAuth(){
   $("welcomeName").textContent="أهلاً، "+(currentProfile?.display_name||"");
   $("accountTypeLabel").textContent=currentProfile?.account_type==="freelancer"?"حساب مستقل · يمكنك نشر خدماتك":"حساب صاحب مشروع · يمكنك طلب الخدمات";
   $("freelancerTools").classList.toggle("hidden",currentProfile?.account_type!=="freelancer");
-  $("adminLink").style.display="none";
+  $("adminLink").style.display="inline-block";
  }else{$("adminLink").style.display="none"}
 }
 async function loadServices(){
