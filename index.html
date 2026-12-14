@@ -82,16 +82,14 @@ async function signup(){
  const button=document.querySelector('#regPassword').closest('.panel').querySelector('button.primary');
  button.disabled=true;button.textContent="جارٍ إنشاء الحساب...";
  try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,account_type:type}}});
-  if(error){msg("signupMsg",error.message,true);return}
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,account_type:type},emailRedirectTo:window.location.href}});
+  if(error){msg("signupMsg","تعذر إنشاء الحساب: "+error.message,true);return}
   if(data.session){await loadAccount();go("account");return}
-  const {data:loginData,error:loginError}=await db.auth.signInWithPassword({email,password});
-  if(loginError){
-   msg("signupMsg","تم إرسال طلب إنشاء الحساب، لكن لم يتم تسجيل الدخول تلقائياً: "+loginError.message,true);
+  if(data.user){
+   msg("signupMsg","تم إنشاء الحساب. أرسلنا رابط تأكيد إلى بريدك الإلكتروني؛ افتح الرسالة وأكّد الحساب، ثم ارجع إلى الموقع وسجّل الدخول.");
    return;
   }
-  if(loginData.session){await loadAccount();go("account");}
-  else{msg("signupMsg","تم إنشاء الحساب، لكن لم تصل جلسة دخول. راجع إعداد تأكيد البريد في Supabase ثم جرّب تسجيل الدخول.",true);}
+  msg("signupMsg","لم يصل تأكيد إنشاء الحساب. حاول مرة أخرى بعد قليل.",true);
  }catch(e){msg("signupMsg","صار خطأ أثناء إنشاء الحساب: "+(e.message||"تحقق من الاتصال وحاول مجدداً."),true)}
  finally{button.disabled=false;button.textContent="إنشاء الحساب"}
 }
