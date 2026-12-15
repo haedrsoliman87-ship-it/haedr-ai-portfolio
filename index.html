@@ -1,249 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HAEDR AI | شركة حيدر</title>
-<meta name="description" content="شركة حيدر للحلول الرقمية والتسويق والخدمات التقنية.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAEDR AI | مركز قيادة الشركة</title>
 <style>
-:root{--bg:#08111f;--panel:#111f32;--panel2:#172a42;--line:#29435f;--txt:#eef5ff;--muted:#a8bad0;--blue:#58b7f3;--green:#65d6a2;--red:#ff9b9b}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -20%,#1b4263 0,transparent 42%),linear-gradient(160deg,#08111f,#0d1b2d);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-a{color:inherit}.wrap{width:min(1120px,100% - 28px);margin:auto}header{position:sticky;top:0;z-index:5;background:#08111feF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}.brand{font-size:21px;font-weight:850;letter-spacing:.3px}.brand i{color:var(--blue);font-style:normal}.nav{display:flex;gap:8px;flex-wrap:wrap}.btn,button{border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--txt);padding:10px 14px;font:inherit;cursor:pointer}.btn.primary,button.primary{background:#17649a;border-color:#398dc5}.btn:disabled,button:disabled{opacity:.5;cursor:not-allowed}
-.hero{padding:58px 0 36px;display:grid;grid-template-columns:1.25fr .75fr;gap:25px;align-items:center}.eyebrow{color:var(--green);font-size:13px;font-weight:700}.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.2;margin:12px 0}.hero p{color:var(--muted);line-height:1.9;max-width:650px}.heroPanel,.panel,.service{background:linear-gradient(145deg,#142740,#0f1d30);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 16px 45px #0002}.heroPanel strong{font-size:32px;display:block}.heroSearch{display:flex;gap:8px;margin-top:18px;max-width:590px}.heroSearch input{margin:0}.quickCats{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quickCats button{font-size:12px;padding:8px 11px;border-radius:30px}.productImage{width:100%;height:170px;object-fit:cover;border-radius:13px;background:#091727;margin-bottom:10px}.service{transition:transform .18s,border-color .18s;display:flex;flex-direction:column;min-height:245px}.service:hover{transform:translateY(-3px);border-color:#4c83ad}.service p{flex:1}.serviceFoot{margin-top:auto;padding-top:14px}.searchStatus{font-size:13px;color:var(--muted);margin:8px 0 14px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{background:#102239;border:1px solid var(--line);border-radius:15px;padding:16px}.step b{display:block;margin-bottom:7px;color:#b6e2ff}.heroPanel .mini{padding:13px;margin-top:10px;border:1px solid var(--line);border-radius:13px;background:#0b192a}.heroPanel .mini span{color:var(--muted);font-size:13px}
-section{padding:20px 0 36px}.sectionHead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}.sectionHead h2{margin:0;font-size:24px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.filters input,.filters select{max-width:260px}
-input,textarea,select{width:100%;background:#091727;color:var(--txt);border:1px solid var(--line);border-radius:11px;padding:12px;font:inherit;margin:5px 0}
-.passwordField{display:flex;align-items:center;gap:8px}.passwordField input{flex:1;min-width:0}.passwordToggle{white-space:nowrap;padding:10px 12px;font-size:13px}textarea{min-height:95px;resize:vertical}label{font-size:13px;color:#c7d8eb}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.service h3{margin:8px 0}.service p{color:var(--muted);line-height:1.7;font-size:14px}.chip{display:inline-block;border:1px solid #326d5a;color:var(--green);border-radius:30px;padding:4px 9px;font-size:11px}.price{font-weight:800;font-size:20px;color:#a9ddff}.serviceFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}.hidden{display:none!important}.authGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.notice{background:#332b19;border:1px solid #715e2e;color:#f3dfad;padding:12px;border-radius:12px;font-size:13px;line-height:1.8}.success{color:var(--green);font-size:13px;min-height:22px}.error{color:var(--red);font-size:13px;min-height:22px}.item{padding:13px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.tag{font-size:11px;color:#c8dcf3}.dash{display:grid;grid-template-columns:1fr 1fr;gap:14px}.empty{text-align:center;padding:30px;color:var(--muted);border:1px dashed var(--line);border-radius:14px}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:12px;text-align:center}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:36px}.grid{grid-template-columns:1fr 1fr}.authGrid,.dash{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 20px,1120px)}.hero h1{font-size:34px}}
-.modalShade{position:fixed;inset:0;background:#020914c9;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px}.modalCard{width:min(520px,100%);background:#102239;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 25px 80px #0008}.modalActions{display:flex;gap:8px;margin-top:12px}
-</style>
-</head>
-<body>
-<header><div class="wrap top"><div class="brand">HAEDR AI <i>●</i></div><nav class="nav">
-<button class="btn hidden" id="servicesNav" onclick="go('services')">الخدمات</button>
-<button class="btn hidden" id="productsNav" onclick="go('products')">المنتجات</button>
-<button class="btn hidden" id="accountNav" onclick="go('account')">حسابي</button>
-<button class="btn primary" id="authToggle" onclick="go('account')">دخول / تسجيل</button>
-</nav></div></header>
-<main class="wrap">
-<div class="hero" id="publicHome">
-<div><div class="eyebrow">HAEDR AI · حلول رقمية</div><h1>شركة حيدر<br>نحو حضور رقمي أقوى.</h1><p>نقدّم حلولاً رقمية وخدمات تقنية وتسويقية تساعد الأفراد وأصحاب المشاريع على تطوير أعمالهم والوصول إلى عملائهم.</p><div class="nav"><button class="primary" onclick="go('account')">سجّل الدخول أو أنشئ حساباً</button></div></div>
-<div class="heroPanel"><span class="chip">HAEDR AI COMPANY</span><strong>فكرتك تستحق حضوراً مميزاً</strong><p class="muted">منصة تجمع مقدمي الخدمات وأصحاب المشاريع في مساحة واحدة. سجّل الدخول لاكتشاف الخدمات والمنتجات المنشورة.</p><div class="mini">💡 <b>حلول رقمية</b><br><span>خدمات تقنية وتسويقية للأعمال.</span></div><div class="mini">🤝 <b>مساحة للمشاريع</b><br><span>بعد تسجيل الدخول ستظهر لك أقسام المنصة.</span></div></div>
-</div>
-<div id="privateMarketplace" class="hidden">
-<section id="products">
-<div class="sectionHead"><div><h2>منتجات أصحاب المشاريع</h2><div class="muted">منتجات معروضة من أصحاب المشاريع المسجلين.</div></div><button class="btn" onclick="loadProducts()">تحديث القائمة</button></div>
-<div class="filters"><input id="productSearch" placeholder="ابحث عن منتج أو وصفه..." oninput="renderProducts()"><select id="productCurrencyFilter" onchange="renderProducts()"><option value="">كل العملات</option></select></div><div id="productStatus" class="searchStatus" aria-live="polite">عم نحمّل المنتجات...</div><div id="productGrid" class="grid"><div class="empty">جارٍ تحميل المنتجات...</div></div>
-</section>
-<section id="services">
-<div class="sectionHead"><div><h2>الخدمات المنشورة</h2><div class="muted">تصفح الخدمات المتاحة من المستقلين.</div></div><button class="btn" onclick="loadServices()">تحديث القائمة</button></div>
-<div class="filters"><input id="searchBox" placeholder="ابحث عن خدمة أو مهارة..." oninput="renderServices()"><select id="categoryFilter" onchange="renderServices()"><option value="">كل المجالات</option><option>تصميم</option><option>كتابة ومحتوى</option><option>ترجمة</option><option>برمجة وتطوير</option><option>تسويق</option><option>أعمال وخدمات أخرى</option></select></div>
-<div id="serviceStatus" class="searchStatus" aria-live="polite">عم نحمّل أحدث الخدمات...</div><div id="serviceGrid" class="grid"><div class="empty">جارٍ تحميل الخدمات...</div></div>
-</section>
-</div>
-<section id="account">
-<div class="sectionHead"><div><h2>حسابك على HAEDR AI</h2><div class="muted">سجّل كمستقل أو صاحب مشروع. جميع الحسابات تستطيع تصفح وطلب المنتجات والخدمات.</div></div><span id="userBadge" class="chip">زائر</span></div>
-<div id="authArea" class="authGrid">
-<div class="panel"><h3>تسجيل الدخول</h3><label>البريد الإلكتروني</label><input id="loginEmail" type="email" autocomplete="username"><label>كلمة المرور</label><div class="passwordField"><input id="loginPassword" type="password" autocomplete="current-password"><button class="passwordToggle" type="button" aria-controls="loginPassword" aria-pressed="false" onclick="togglePasswordVisibility('loginPassword',this)">إظهار</button></div><button class="primary" style="width:100%;margin-top:8px" onclick="login()">دخول</button><div id="loginMsg" class="error"></div></div>
-<div class="panel"><h3>إنشاء حساب جديد</h3><label>الاسم الظاهر</label><input id="regName" placeholder="اسمك أو اسم نشاطك"><label>نوع الحساب</label><select id="regType"><option value="freelancer">مستقل - أقدم خدمات</option><option value="client">صاحب مشروع / مشتري - أنشر منتجاتي وأشتري</option></select><label>البريد الإلكتروني</label><input id="regEmail" type="email" autocomplete="email"><label>كلمة المرور (8 أحرف على الأقل)</label><div class="passwordField"><input id="regPassword" type="password" minlength="8" autocomplete="new-password"><button class="passwordToggle" type="button" aria-controls="regPassword" aria-pressed="false" onclick="togglePasswordVisibility('regPassword',this)">إظهار</button></div><button class="primary" style="width:100%;margin-top:8px" onclick="signup()">إنشاء الحساب</button><div id="signupMsg" class="success"></div></div>
-</div>
-<div id="dashboard" class="hidden">
-<div class="panel"><div class="row" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h3 id="welcomeName" style="margin:0"></h3><div id="accountTypeLabel" class="muted"></div></div><button onclick="logout()">تسجيل الخروج</button></div><div id="profileMsg" class="success"></div></div>
-<div id="clientTools" class="panel hidden" style="margin-top:14px"><h3>اعرض منتجات مشروعك</h3><div class="authGrid"><div><label>اسم المنتج</label><input id="productTitle" maxlength="120" placeholder="مثلاً: إكسسوارات يدوية"></div><div><label>السعر</label><input id="productPrice" type="number" min="0" step="0.01" placeholder="السعر"></div><div><label>عملة السعر</label><select id="productCurrency"><option value="USD">USD · دولار</option><option value="EUR">EUR · يورو</option><option value="GBP">GBP · جنيه</option><option value="TRY">TRY · ليرة تركية</option><option value="AED">AED · درهم</option><option value="SAR">SAR · ريال</option></select></div><div><label>بلد البائع</label><input id="sellerCountry" maxlength="80" placeholder="مثلاً: المملكة المتحدة"></div></div><label>وصف المنتج</label><textarea id="productDescription" maxlength="3000" placeholder="اكتب تفاصيل المنتج ومميزاته..."></textarea><label>رابط صورة المنتج (اختياري)</label><input id="productImage" type="url" placeholder="https://..."><button class="primary" onclick="publishProduct()">نشر المنتج</button><div id="productMsg" class="success"></div></div>
-<div id="freelancerTools" class="hidden">
-<div class="panel" style="margin-top:14px"><h3>انشر خدمة جديدة</h3><div class="authGrid"><div><label>عنوان الخدمة</label><input id="serviceTitle" placeholder="مثلاً: تصميم هوية بصرية لمشروعك"></div><div><label>المجال</label><select id="serviceCategory"><option>تصميم</option><option>كتابة ومحتوى</option><option>ترجمة</option><option>برمجة وتطوير</option><option>تسويق</option><option>أعمال وخدمات أخرى</option></select></div></div><label>وصف الخدمة</label><textarea id="serviceDescription" placeholder="اشرح ماذا تقدم وما الذي سيحصل عليه العميل..."></textarea><div class="authGrid"><div><label>السعر المبدئي</label><input id="servicePrice" type="number" min="0" step="0.01" placeholder="مثلاً 25"></div><div><label>عملة السعر</label><select id="serviceCurrency"><option value="USD">USD</option></select></div><div><label>مدة التنفيذ بالأيام</label><input id="serviceDays" type="number" min="1" max="365" value="3"></div></div><button class="primary" onclick="publishService()">نشر الخدمة</button><div id="publishMsg" class="success"></div></div>
-</div>
-<div class="dash" style="margin-top:14px"><div class="panel"><h3>منتجاتي</h3><div id="myProducts" class="muted">لا توجد منتجات منشورة.</div></div><div class="panel"><h3>طلبات شراء المنتجات</h3><div id="productOrders" class="muted">لا توجد طلبات شراء بعد.</div></div><div class="panel"><h3>طلبات المشاريع</h3><div id="requestsList" class="muted">لا توجد طلبات بعد.</div></div><div class="panel"><h3>خدماتي</h3><div id="myServices" class="muted">لا توجد خدمات منشورة.</div></div></div>
-</div>
-</section>
-<section><div class="notice">تنبيه: هذه نسخة أولية للعرض ونشر الخدمات وطلبات التواصل فقط. لا يوجد دفع إلكتروني أو ضمان أموال أو نظام نزاعات حالياً. لا تشارك كلمات المرور أو بياناتك المالية، وأي اتفاق أو تعامل مدفوع يحتاج إشراف شخص بالغ ومراجعة مناسبة قبل إطلاقه.</div></section>
-<div id="requestModal" class="modalShade hidden" role="dialog" aria-modal="true" aria-labelledby="requestTitle"><div class="modalCard"><h2 id="requestTitle">اطلب الخدمة</h2><p id="requestServiceName" class="muted"></p><label for="requestDetails">تفاصيل طلبك</label><textarea id="requestDetails" placeholder="اشرح شو المطلوب والنتيجة اللي بتتوقعها..."></textarea><div id="requestMsg" class="error" aria-live="polite"></div><div class="modalActions"><button class="primary" onclick="submitServiceRequest()">إرسال الطلب</button><button onclick="closeRequestModal()">إلغاء</button></div></div></div>
-</main>
-<footer><div class="wrap">HAEDR AI · منصة تجريبية للخدمات والمشاريع · جميع الحقوق محفوظة</div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>if(!window.supabase){document.write('<script src="https://unpkg.com/@supabase/supabase-js@2"><\\/script>')}</script>
-<script>
-const SUPABASE_URL="https://hrouxyzzsgwncfwffzjz.supabase.co";
-const SUPABASE_KEY="sb_publishable_ds4Vpwj7X61lOcTAabqFzA_WIgS6Iha";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let currentUser=null,currentProfile=null,services=[],products=[];
-const $=id=>document.getElementById(id);
-function go(id){$(id).scrollIntoView({behavior:"smooth",block:"start"})}
-function togglePasswordVisibility(inputId,button){const field=$(inputId);if(!field)return;const show=field.type==="password";field.type=show?"text":"password";button.textContent=show?"إخفاء":"إظهار";button.setAttribute("aria-pressed",String(show));}
-function searchFromHero(){$("searchBox").value=$("heroSearch").value.trim();go("services");renderServices()}
-function chooseCategory(cat){$("categoryFilter").value=cat;go("services");renderServices()}
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function money(v){return Number(v||0).toLocaleString("ar",{maximumFractionDigits:2})}
-function populateCurrencyOptions(){const fallback=["USD","EUR","GBP","TRY","AED","SAR","CAD","AUD","JPY","CNY","INR","CHF","SEK","NOK","DKK","NZD","SGD","ZAR","EGP","JOD","KWD","QAR","BHD","OMR","MAD","TND","PKR","BDT","IDR","MYR","THB","PHP","BRL","MXN"];let codes=fallback;try{if(Intl.supportedValuesOf)codes=Intl.supportedValuesOf("currency")}catch(e){}for(const id of ["productCurrency","serviceCurrency"]){$(id).innerHTML=codes.map(x=>'<option value="'+esc(x)+'">'+x+'</option>').join("");$(id).value="USD"}}
-populateCurrencyOptions();
-function msg(id,text,isError=false){$(id).textContent=text;$(id).style.color=isError?"var(--red)":"var(--green)"}
-async function signup(){
- const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value,type=$("regType").value;
- if(!name||!email||password.length<8){msg("signupMsg","أدخل الاسم والبريد وكلمة مرور من 8 أحرف على الأقل.",true);return}
- const button=document.querySelector('#regPassword').closest('.panel').querySelector('button.primary');
- button.disabled=true;button.textContent="جارٍ إنشاء الحساب...";
- try{
-  const {data,error}=await db.auth.signUp({email,password,options:{data:{display_name:name,account_type:type},emailRedirectTo:window.location.href}});
-  if(error){msg("signupMsg","تعذر إنشاء الحساب: "+error.message,true);return}
-  if(data.session){await loadAccount();go("account");return}
-  if(data.user){
-   msg("signupMsg","تم إنشاء الحساب. أرسلنا رابط تأكيد إلى بريدك الإلكتروني؛ افتح الرسالة وأكّد الحساب، ثم ارجع إلى الموقع وسجّل الدخول.");
-   return;
-  }
-  msg("signupMsg","لم يصل تأكيد إنشاء الحساب. حاول مرة أخرى بعد قليل.",true);
- }catch(e){msg("signupMsg","صار خطأ أثناء إنشاء الحساب: "+(e.message||"تحقق من الاتصال وحاول مجدداً."),true)}
- finally{button.disabled=false;button.textContent="إنشاء الحساب"}
-}
-async function login(){
- const email=$("loginEmail").value.trim(),password=$("loginPassword").value;
- const button=document.querySelector('#loginPassword').closest('.panel').querySelector('button.primary');
- if(!email||!password){msg("loginMsg","اكتب البريد الإلكتروني وكلمة المرور أولاً.",true);return}
- button.disabled=true;button.textContent="جارٍ تسجيل الدخول...";
- msg("loginMsg","عم نتحقق من بيانات الحساب...");
- try{
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){msg("loginMsg","تعذر تسجيل الدخول: "+error.message,true);return}
-  if(!data?.session||!data?.user){msg("loginMsg","تم التحقق لكن لم تصل جلسة دخول. جرّب مرة ثانية أو تحقق من تأكيد البريد.",true);return}
-  currentUser=data.user;
-  currentProfile={user_id:data.user.id,display_name:data.user.user_metadata?.display_name||data.user.email?.split("@")[0]||"حسابي",account_type:["freelancer","client"].includes(data.user.user_metadata?.account_type)?data.user.user_metadata.account_type:"client"};
-  renderAuth();
-  msg("profileMsg","تم تسجيل الدخول. عم نجهّز حسابك...");
-  go("account");
-  await loadAccount();
-  renderAuth();
-  msg("profileMsg","أهلاً بك! تم تسجيل الدخول بنجاح.");
- }catch(e){msg("loginMsg","صار خطأ أثناء تسجيل الدخول: "+(e?.message||"تحقق من اتصال الإنترنت وحاول مجدداً."),true)}
- finally{button.disabled=false;button.textContent="دخول"}
-}
-async function logout(){await db.auth.signOut();currentUser=null;currentProfile=null;services=[];products=[];renderAuth();$("serviceGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة الخدمات.</div>';$("productGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة المنتجات.</div>';}
-async function loadAccount(){
- const {data:{user},error:userError}=await db.auth.getUser();
- if(userError)throw userError;
- currentUser=user;
- if(!user){currentProfile=null;renderAuth();return}
- const meta=user.user_metadata||{};
- const fallback={user_id:user.id,display_name:meta.display_name||user.email?.split("@")[0]||"حسابي",account_type:["freelancer","client"].includes(meta.account_type)?meta.account_type:"client"};
- currentProfile=fallback;
- renderAuth();
- try{
-  const {data,error}=await db.from("marketplace_profiles").upsert(fallback,{onConflict:"user_id"}).select().single();
-  if(error){msg("profileMsg","تم تسجيل الدخول بنجاح. يلزم تفعيل قاعدة بيانات المنصة حتى تعمل المنتجات والخدمات.",true)}
-  else{currentProfile=data;renderAuth();msg("profileMsg","أهلاً بك! حسابك جاهز.")}
- }catch(e){msg("profileMsg","تم تسجيل الدخول. بعض ميزات المنصة تنتظر تفعيل قاعدة البيانات.",true)}
- await Promise.allSettled([loadMyData(),loadServices(),loadProducts()]);
-}
-function renderAuth(){
- const signed=!!currentUser;
- $("publicHome").classList.toggle("hidden",signed);
- $("authArea").classList.toggle("hidden",signed);
- $("dashboard").classList.toggle("hidden",!signed);
- $("privateMarketplace").classList.toggle("hidden",!signed);
- $("servicesNav").classList.toggle("hidden",!signed);$("productsNav").classList.toggle("hidden",!signed);$("accountNav").classList.toggle("hidden",!signed);
- $("authArea").classList.toggle("hidden",signed);$("dashboard").classList.toggle("hidden",!signed);
- $("userBadge").textContent=signed?currentProfile?.display_name||"حسابي":"زائر";
- $("authToggle").textContent=signed?"حسابي":"دخول / تسجيل";
- $("authToggle").classList.toggle("hidden",signed);
- if(signed){
-  $("welcomeName").textContent="أهلاً، "+(currentProfile?.display_name||"");
-  $("accountTypeLabel").textContent=currentProfile?.account_type==="freelancer"?"حساب مستقل · يمكنك نشر خدماتك":"صاحب مشروع / مشتري · يمكنك نشر المنتجات وطلب الخدمات";
-  $("freelancerTools").classList.toggle("hidden",currentProfile?.account_type!=="freelancer");
-  $("clientTools").classList.toggle("hidden",currentProfile?.account_type!=="client");
- }
-}
-async function loadProducts(){
- if(!currentUser){products=[];return}
- const {data,error}=await db.from("marketplace_products").select("id,owner_id,title,description,price,image_url,currency,seller_country,created_at").eq("status","active").order("created_at",{ascending:false}).limit(60);
- if(error){$("productGrid").innerHTML='<div class="empty">تعذر تحميل المنتجات. تأكد من تحديث قاعدة البيانات.</div>';return}
- products=data||[];renderProducts();
-}
-function renderProducts(){
- const grid=$("productGrid");if(!grid)return;
- const q=($("productSearch")?.value||"").trim().toLowerCase(),currency=$("productCurrencyFilter")?.value||"";
- const filtered=products.filter(p=>(!currency||(p.currency||"USD")===currency)&&(!q||(p.title+" "+p.description+" "+(p.seller_country||"")).toLowerCase().includes(q)));
- const currencies=[...new Set(products.map(p=>p.currency||"USD"))].sort();
- const select=$("productCurrencyFilter");if(select){const current=select.value;select.innerHTML='<option value="">كل العملات</option>'+currencies.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join("");select.value=current;}
- $("productStatus").textContent="عرض "+filtered.length+" من أصل "+products.length+" منتج";
- grid.innerHTML=filtered.length?filtered.map(p=>{const image=validImageUrl(p.image_url);return '<article class="service">'+(image?'<img class="productImage" loading="lazy" src="'+esc(image)+'" alt="'+esc(p.title)+'" onerror="this.remove()">':'')+'<span class="chip">منتج</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.description)+'</p><div class="serviceFoot"><span class="price">'+money(p.price)+' '+esc(p.currency||'USD')+' <small class="muted">السعر</small></span><button class="primary" onclick="orderProduct(\''+p.id+'\')">اطلب المنتج</button></div><div class="muted">بلد البائع: '+esc(p.seller_country||'غير محدد')+'</div></article>'}).join(""):'<div class="empty">ما لقينا منتجات مطابقة لبحثك.</div>';
-}
-function validImageUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:""}catch{return ""}}
-async function publishProduct(){
- if(!currentUser||currentProfile?.account_type!=="client")return;
- const title=$("productTitle").value.trim(),description=$("productDescription").value.trim(),price=Number($("productPrice").value),image=validImageUrl($("productImage").value.trim());
- if(title.length<2||description.length<5||!Number.isFinite(price)||price<0){msg("productMsg","أدخل اسم المنتج ووصفاً واضحاً وسعراً صحيحاً.",true);return}
- if($("productImage").value.trim()&&!image){msg("productMsg","رابط الصورة غير صالح. استخدم رابطاً يبدأ بـ https://",true);return}
- const currency=$("productCurrency").value,country=$("sellerCountry").value.trim();if(!country){msg("productMsg","اكتب بلد البائع حتى يعرف المشتري خيارات التوصيل.",true);return}const {error}=await db.from("marketplace_products").insert({owner_id:currentUser.id,title,description,price,image_url:image||null,currency,seller_country:country,status:"active"});
- if(error){msg("productMsg","تعذر نشر المنتج: "+error.message,true);return}
- $("productTitle").value="";$("productDescription").value="";$("productPrice").value="";$("productImage").value="";$("sellerCountry").value="";
- msg("productMsg","تم نشر المنتج.");await Promise.all([loadProducts(),loadMyData()]);
-}
-async function orderProduct(productId){
- if(!currentUser){go("account");msg("loginMsg","سجّل الدخول أولاً حتى تطلب المنتج.",true);return}
- const p=products.find(x=>x.id===productId);if(!p||p.owner_id===currentUser.id){alert("لا يمكنك طلب منتجك الخاص.");return}
- const qty=Number(prompt("كم قطعة تريد؟","1"));if(!Number.isInteger(qty)||qty<1||qty>99)return;
- const {error}=await db.from("marketplace_product_orders").insert({product_id:p.id,buyer_id:currentUser.id,seller_id:p.owner_id,quantity:qty,unit_price:p.price,currency:p.currency||"USD",status:"requested"});
- if(error){alert("تعذر تسجيل طلب الشراء. تأكد من تشغيل تحديث قاعدة البيانات.");return}
- alert("تم تسجيل طلبك مبدئياً. لم يتم تحصيل أي مبلغ؛ الدفع غير مفعّل حالياً.");await loadMyData();
-}
-async function setProductOrderStatus(id,status){
- const {error}=await db.from("marketplace_product_orders").update({status}).eq("id",id).eq("seller_id",currentUser.id);
- if(error){alert("تعذر تحديث الطلب: "+error.message);return}
- await loadMyData();
-}
-async function loadServices(){
- if(!currentUser){services=[];$("serviceGrid").innerHTML='<div class="empty">سجّل الدخول لمشاهدة الخدمات.</div>';return}
- const {data,error}=await db.from("marketplace_services").select("id,owner_id,title,category,description,price,currency,delivery_days,created_at").eq("status","active").order("created_at",{ascending:false}).limit(60);
- if(error){$("serviceGrid").innerHTML='<div class="empty">تعذر تحميل الخدمات. تأكد من تنفيذ ملف إعداد قاعدة البيانات في Supabase.</div>';return}
- services=data||[];renderServices();
-}
-function renderServices(){
- const q=($("searchBox")?.value||"").trim().toLowerCase(),cat=$("categoryFilter")?.value||"";
- const filtered=services.filter(s=>(!cat||s.category===cat)&&(!q||(s.title+" "+s.description+" "+s.category).toLowerCase().includes(q)));
- $("serviceStatus").textContent="عرض "+filtered.length+" من أصل "+services.length+" خدمة";
- $("serviceGrid").innerHTML=filtered.length?filtered.map(s=>`<article class="service"><span class="chip">${esc(s.category)}</span><h3>${esc(s.title)}</h3><p>${esc(s.description)}</p><div class="serviceFoot"><span class="price">${money(s.price)} ${esc(s.currency||"USD")} <small class="muted">سعر مبدئي</small></span><button class="primary" onclick="requestService('${s.id}')">اطلب الخدمة</button></div><div class="muted">مدة التنفيذ: ${esc(s.delivery_days)} يوم</div></article>`).join(""):'<div class="empty">ما في خدمات مطابقة حالياً. جرّب مجالاً آخر أو ارجع لاحقاً.</div>';
-}
-async function publishService(){
- if(!currentUser||currentProfile?.account_type!=="freelancer")return;
- const title=$("serviceTitle").value.trim(),description=$("serviceDescription").value.trim(),price=Number($("servicePrice").value),days=Number($("serviceDays").value),category=$("serviceCategory").value;
- if(!title||!description||!Number.isFinite(price)||price<0||!Number.isInteger(days)||days<1){msg("publishMsg","أكمل بيانات الخدمة وتأكد من السعر والمدة.",true);return}
- const currency=$("serviceCurrency").value;const {error}=await db.from("marketplace_services").insert({owner_id:currentUser.id,title,description,price,currency,delivery_days:days,category,status:"active"});
- if(error){msg("publishMsg",error.message,true);return}
- $("serviceTitle").value="";$("serviceDescription").value="";$("servicePrice").value="";
- msg("publishMsg","تم نشر الخدمة.");await Promise.all([loadServices(),loadMyData()]);
-}
-let selectedServiceId=null;
-function requestService(serviceId){
- if(!currentUser){go("account");msg("loginMsg","سجّل الدخول أولاً حتى ترسل طلب مشروع.",true);return}
- const service=services.find(s=>s.id===serviceId);if(!service)return;
- selectedServiceId=serviceId;$("requestServiceName").textContent=service.title;$("requestDetails").value="";msg("requestMsg","");$("requestModal").classList.remove("hidden");$("requestDetails").focus();
-}
-function closeRequestModal(){$("requestModal").classList.add("hidden");selectedServiceId=null}
-async function submitServiceRequest(){
- const details=$("requestDetails").value.trim();if(!selectedServiceId||!details){msg("requestMsg","اكتب تفاصيل الطلب أولاً.",true);return}
- const service=services.find(s=>s.id===selectedServiceId);if(!service)return;
- const {error}=await db.from("marketplace_requests").insert({service_id:selectedServiceId,client_id:currentUser.id,freelancer_id:service.owner_id,details,status:"pending"});
- if(error){msg("requestMsg","تعذر إرسال الطلب: "+error.message,true);return}
- closeRequestModal();alert("تم إرسال طلبك بنجاح.");await loadMyData();
-}
-
-async function loadMyData(){
- if(!currentUser)return;
- const isFree=currentProfile?.account_type==="freelancer";
- const col=isFree?"freelancer_id":"client_id";
- const [reqRes,svcRes,prodRes,orderRes]=await Promise.all([
-  db.from("marketplace_requests").select("id,details,status,created_at,service_id").eq(col,currentUser.id).order("created_at",{ascending:false}),
-  db.from("marketplace_services").select("id,title,category,status,price").eq("owner_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("marketplace_products").select("id,title,status,price,currency").eq("owner_id",currentUser.id).order("created_at",{ascending:false}),
-  db.from("marketplace_product_orders").select("id,product_id,buyer_id,seller_id,quantity,unit_price,currency,status,created_at").or("buyer_id.eq."+currentUser.id+",seller_id.eq."+currentUser.id).order("created_at",{ascending:false})
- ]);
- $("requestsList").innerHTML=reqRes.error?'<div class="muted">تعذر تحميل الطلبات.</div>':(reqRes.data||[]).length?reqRes.data.map(r=>`<div class="item"><b>طلب مشروع</b><div class="muted">${esc(r.details)}</div><span class="chip">${esc(r.status)}</span>${isFree&&r.status==="pending"?` <button onclick="setRequestStatus('${r.id}','accepted')">قبول الطلب</button> <button onclick="setRequestStatus('${r.id}','declined')">اعتذار</button>`:""}</div>`).join(""):'لا توجد طلبات بعد.';
- $("productOrders").innerHTML=orderRes.error?'<div class="muted">تعذر تحميل طلبات الشراء. شغّل تحديث قاعدة البيانات.</div>':(orderRes.data||[]).length?orderRes.data.map(o=>'<div class="item"><b>طلب '+(o.buyer_id===currentUser.id?'شراء':'بيع')+'</b><div class="muted">'+o.quantity+' × '+money(o.unit_price)+' '+esc(o.currency)+' · '+({requested:"بانتظار رد البائع",accepted:"تم قبول الطلب",rejected:"مرفوض",fulfilled:"تم التسليم",cancelled:"ملغي"}[o.status]||esc(o.status))+'</div>'+(o.seller_id===currentUser.id&&o.status==="requested"?' <button onclick="setProductOrderStatus(\''+o.id+'\',\'accepted\')">قبول</button> <button onclick="setProductOrderStatus(\''+o.id+'\',\'rejected\')">رفض</button>':o.seller_id===currentUser.id&&o.status==="accepted"?' <button onclick="setProductOrderStatus(\''+o.id+'\',\'fulfilled\')">تأكيد التسليم</button>':'')+'</div>').join(""):'لا توجد طلبات شراء بعد.';$("myProducts").innerHTML=prodRes.error?'<div class="muted">تعذر تحميل المنتجات.</div>':(prodRes.data||[]).length?prodRes.data.map(p=>'<div class="item"><b>'+esc(p.title)+'</b><div class="muted">'+money(p.price)+' · '+esc(p.status)+'</div></div>').join(""):'لا توجد منتجات منشورة.';
- $("myServices").innerHTML=svcRes.error?'<div class="muted">تعذر تحميل الخدمات.</div>':(svcRes.data||[]).length?svcRes.data.map(s=>`<div class="item"><b>${esc(s.title)}</b><div class="muted">${esc(s.category)} · ${money(s.price)} · ${esc(s.status)}</div></div>`).join(""):'لا توجد خدمات منشورة.';
-}
-async function setRequestStatus(id,status){
- const {error}=await db.from("marketplace_requests").update({status}).eq("id",id);
- if(error){alert("تعذر تحديث الطلب: "+error.message);return}
- await loadMyData();
-}
-db.auth.onAuthStateChange((_event,session)=>{if(session){setTimeout(loadAccount,0)}else{currentUser=null;currentProfile=null;renderAuth()}});
-(async()=>{const {data:{session}}=await db.auth.getSession();if(session){await loadAccount();}else{renderAuth();}})();
-</script>
-</body></html>
+:root{--bg:#0b1220;--panel:#142238;--panel2:#1a2d47;--line:#2b4565;--txt:#edf4ff;--muted:#a9bad0;--accent:#63b3ed;--green:#65d6a2}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#0b1220,#101d31);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh}
+header{padding:18px;background:#111f33;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+h1{margin:0;font-size:24px}h2{font-size:19px}
+header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+nav{display:flex;gap:8px;overflow-x:auto;margin-top:14px}
+button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:12px;padding:10px 14px;font:inherit;cursor:pointer;white-space:nowrap}
+button:disabled{opacity:.6;cursor:wait}
+nav button.active,.primary{background:#17649a;border-color:#398dc5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat b{display:block;font-size:22px}
+.muted{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.employee{display:flex;align-items:center;gap:12px}
+.emoji{font-size:26px;background:#203b5c;border-radius:13px;padding:11px}
+.employee h3{margin:0 0 3px;font-size:16px}.employee p{margin:0;color:var(--muted);font-size:12px}
+.employee button{margin-inline-start
