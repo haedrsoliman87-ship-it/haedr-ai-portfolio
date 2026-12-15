@@ -7,34 +7,56 @@
 <meta name="description" content="مواقع، محتوى، وتسويق لمشروعك. أرسل طلبك واستلم رداً سريعاً.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#070d1a;--p:#0f1a30;--p2:#16254a;--line:#243556;--t:#eef3ff;--m:#9fb0cc;--a:#2dd4bf;--a2:#3b82f6}
+:root{--bg:#050a16;--p:#0d1730;--p2:#16254a;--line:#ffffff1a;--t:#f1f5ff;--m:#9db0d0;--a:#2dd4bf;--a2:#3b82f6;--a3:#a78bfa}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,system-ui,Tahoma,sans-serif;line-height:1.7}
+body{margin:0;background:var(--bg);color:var(--t);font-family:Cairo,system-ui,Tahoma,sans-serif;line-height:1.75;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 22s ease-in-out infinite alternate}
+body:before{background:radial-gradient(circle,var(--a2),transparent 65%);top:-30vmax;right:-20vmax}
+body:after{background:radial-gradient(circle,var(--a3),transparent 65%);bottom:-35vmax;left:-25vmax;animation-delay:-8s}
+@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
 a{color:inherit;text-decoration:none}
-.w{max-width:1040px;margin:auto;padding:0 18px}
-.nav{position:sticky;top:0;z-index:5;background:#070d1ad9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .w{display:flex;justify-content:space-between;align-items:center;height:62px}
-.logo{font-weight:800;font-size:20px}.logo i{color:var(--a);font-style:normal}
-.btn{display:inline-block;border:1px solid var(--line);background:var(--p2);color:var(--t);border-radius:12px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
-.btn.pri{background:linear-gradient(135deg,var(--a),var(--a2));border:0;color:#04101f}
+.w{max-width:1080px;margin:auto;padding:0 18px}
+.nav{position:sticky;top:0;z-index:5;background:#050a16b3;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:800;font-size:21px;letter-spacing:.5px}.logo i{font-style:normal;background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-block;border:1px solid var(--line);background:#ffffff0d;color:var(--t);border-radius:14px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;transition:.25s}
+.btn:hover{background:#ffffff1a;transform:translateY(-2px)}
+.btn.pri{background:linear-gradient(135deg,var(--a),var(--a2));border:0;color:#04101f;box-shadow:0 8px 30px #2dd4bf40}
+.btn.pri:hover{box-shadow:0 12px 40px #3b82f670}
+.btn.big{padding:14px 30px;font-size:17px;border-radius:16px}
 .btn:disabled{opacity:.6}
-.hero{padding:64px 0 48px;text-align:center}
-.hero h1{font-size:clamp(30px,7vw,52px);line-height:1.25;margin:0 0 14px;font-weight:800}
-.hero h1 span{background:linear-gradient(135deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:var(--m);max-width:560px;margin:0 auto 24px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.card{background:var(--p);border:1px solid var(--line);border-radius:18px;padding:20px}
-.card h3{margin:8px 0 4px}.card p{color:var(--m);margin:0;font-size:14px}
-.ico{font-size:28px}
-h2.s{font-size:26px;margin:52px 0 18px;text-align:center}
-.step b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--a);color:#04101f}
+.hero{padding:84px 0 56px;text-align:center}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:#ffffff0a;border-radius:99px;padding:6px 16px;font-size:13px;color:var(--m);margin-bottom:22px}
+.badge:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 12px var(--a)}
+.hero h1{font-size:clamp(34px,8.5vw,68px);line-height:1.2;margin:0 0 18px;font-weight:800}
+.hero h1 span{background:linear-gradient(120deg,var(--a),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--m);max-width:600px;margin:0 auto 30px;font-size:clamp(16px,3.6vw,19px)}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.chips span{font-size:13px;color:var(--m);border:1px solid var(--line);border-radius:99px;padding:5px 14px;background:#ffffff06}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{position:relative;background:#ffffff08;border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(12px)}
+.svc{transition:.3s;overflow:hidden}
+.svc:hover{transform:translateY(-6px);border-color:#2dd4bf70;box-shadow:0 18px 50px #2dd4bf1f}
+.svc .ico{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:27px;background:linear-gradient(135deg,#2dd4bf30,#3b82f630);margin-bottom:12px}
+.card h3{margin:6px 0 4px;font-size:19px}.card p{color:var(--m);margin:0;font-size:14.5px}
+.sh{text-align:center;margin:78px 0 28px}.sh small{color:var(--a);font-weight:600;letter-spacing:1px}
+.sh h2{margin:4px 0 0;font-size:clamp(26px,5.5vw,38px)}
+.step .n{font-size:46px;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--a),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+details{border:1px solid var(--line);background:#ffffff08;border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--m);margin:8px 0 0}
+.band{margin-top:78px;text-align:center;padding:42px 20px;border-radius:28px;background:linear-gradient(135deg,#2dd4bf26,#3b82f626,#a78bfa26);border:1px solid var(--line)}
+.band h2{margin:0 0 8px;font-size:clamp(24px,5vw,34px)}.band p{color:var(--m);margin:0 0 20px}
 label{font-size:14px;color:var(--m)}
-input,textarea,select{width:100%;background:#0a1426;border:1px solid var(--line);border-radius:12px;color:var(--t);padding:12px;font:inherit;margin:4px 0 12px}
-textarea{min-height:110px;resize:vertical}
+input,textarea,select{width:100%;background:#050a1699;border:1px solid var(--line);border-radius:14px;color:var(--t);padding:13px;font:inherit;margin:4px 0 12px;transition:.2s}
+input:focus,textarea:focus,select:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px #2dd4bf26}
+textarea{min-height:120px;resize:vertical}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .msg{min-height:24px;font-size:14px}.ok{color:var(--a)}.err{color:#ff9b9b}
-footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--m);font-size:13px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--m);font-size:13px}
 .hid{display:none!important}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 /* admin */
 .ad{padding:20px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0}.tabs .btn.on{background:var(--a2);border-color:var(--a2)}
@@ -43,39 +65,55 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;text-alig
 .acts select{width:auto;margin:0;padding:8px}.acts .btn{padding:8px 12px;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stats .card{text-align:center;padding:12px}.stats b{font-size:24px;display:block}
 .login{max-width:420px;margin:60px auto}
-@media(max-width:560px){.two{grid-template-columns:1fr}.row{flex-direction:column}}
+@media(max-width:560px){.two{grid-template-columns:1fr}.row{flex-direction:column}.hero{padding-top:56px}}
 </style>
 </head>
 <body>
 
 <div id="site">
-  <div class="nav"><div class="w"><a class="logo" href="#">HAEDR <i>AI</i></a><a class="btn pri" href="#request">أرسل طلبك</a></div></div>
+  <div class="nav"><div class="w"><a class="logo" href="#">HAEDR <i>AI</i></a><div class="acts"><a class="btn" href="#join">دخول / تسجيل</a><a class="btn pri" href="#request">أرسل طلبك</a></div></div></div>
   <div class="w">
     <section class="hero">
-      <h1>مشروعك الرقمي،<br><span>جاهز بدون تعقيد</span></h1>
-      <p>نصمم مواقع، نكتب محتوى، ونجهّز حملات تسويق للمقاهي والمتاجر والخدمات. صف فكرتك ونرد عليك.</p>
-      <a class="btn pri" href="#request">ابدأ الآن</a>
+      <div class="badge rv">خدمات رقمية لأصحاب المشاريع</div>
+      <h1 class="rv">حوّل فكرتك إلى<br><span>حضور رقمي قوي</span></h1>
+      <p class="rv">مواقع احترافية، محتوى يشدّ الانتباه، وخطط تسويق واضحة للمقاهي والمتاجر والخدمات. صف فكرتك ونتواصل معك.</p>
+      <div class="cta rv"><a class="btn pri big" href="#request">ابدأ مشروعك</a><a class="btn big" href="#services">اكتشف الخدمات</a></div>
+      <div class="chips rv"><span>🌐 مواقع</span><span>✍️ محتوى</span><span>📣 تسويق</span><span>🌍 ترجمة</span></div>
     </section>
-    <section>
-      <h2 class="s">خدماتنا</h2>
+
+    <section id="services">
+      <div class="sh rv"><small>ماذا نقدّم</small><h2>خدمات تغطي احتياج مشروعك</h2></div>
       <div class="grid">
-        <div class="card"><div class="ico">🌐</div><h3>مواقع وصفحات هبوط</h3><p>موقع سريع ومرتب يعمل على الجوال والكمبيوتر.</p></div>
-        <div class="card"><div class="ico">✍️</div><h3>كتابة محتوى</h3><p>منشورات، وصف منتجات، ونصوص إعلانية.</p></div>
-        <div class="card"><div class="ico">📣</div><h3>خطط تسويق</h3><p>أفكار حملات وجدول نشر مناسب لمشروعك.</p></div>
-        <div class="card"><div class="ico">🌍</div><h3>ترجمة ومراجعة</h3><p>ترجمة وتدقيق لغوي عربي وإنجليزي.</p></div>
+        <div class="card svc rv"><div class="ico">🌐</div><h3>مواقع وصفحات هبوط</h3><p>تصميم عصري وسريع يعمل بشكل ممتاز على الجوال والكمبيوتر.</p></div>
+        <div class="card svc rv"><div class="ico">✍️</div><h3>كتابة محتوى</h3><p>منشورات، وصف منتجات، ونصوص إعلانية بأسلوب يناسب علامتك.</p></div>
+        <div class="card svc rv"><div class="ico">📣</div><h3>خطط تسويق</h3><p>أفكار حملات وجدول نشر واضح مبني على طبيعة مشروعك وجمهورك.</p></div>
+        <div class="card svc rv"><div class="ico">🌍</div><h3>ترجمة ومراجعة</h3><p>ترجمة وتدقيق لغوي بين العربية والإنجليزية بصياغة سليمة.</p></div>
       </div>
     </section>
+
     <section>
-      <h2 class="s">كيف نشتغل</h2>
+      <div class="sh rv"><small>الآلية</small><h2>ثلاث خطوات بسيطة</h2></div>
       <div class="grid">
-        <div class="card step"><b>1</b><h3>أرسل طلبك</h3><p>اكتب شو بدك وميزانيتك التقريبية.</p></div>
-        <div class="card step"><b>2</b><h3>نراجعه ونرد عليك</h3><p>نتواصل معك بالوسيلة اللي تختارها.</p></div>
-        <div class="card step"><b>3</b><h3>نبدأ التنفيذ</h3><p>بعد الاتفاق على التفاصيل والسعر.</p></div>
+        <div class="card step rv"><div class="n">01</div><h3>أرسل طلبك</h3><p>اكتب ما تحتاجه وميزانيتك التقريبية، لا يستغرق دقيقة.</p></div>
+        <div class="card step rv"><div class="n">02</div><h3>نراجع ونتواصل</h3><p>ندرس طلبك ونرد عليك بالوسيلة التي تفضلها.</p></div>
+        <div class="card step rv"><div class="n">03</div><h3>ننفّذ معك</h3><p>نتفق على التفاصيل والسعر ثم نبدأ العمل.</p></div>
       </div>
     </section>
+
+    <section>
+      <div class="sh rv"><small>أسئلة شائعة</small><h2>قبل أن تبدأ</h2></div>
+      <div style="max-width:700px;margin:auto" class="rv">
+        <details><summary>هل إرسال الطلب ملزم؟</summary><p>لا، الطلب مجرد بداية للتواصل ولا يتضمن أي التزام.</p></details>
+        <details><summary>كيف تحدد الأسعار؟</summary><p>بعد مراجعة طلبك نتفق معك على التفاصيل والسعر قبل البدء بأي عمل.</p></details>
+        <details><summary>ماذا أكتب في وصف الطلب؟</summary><p>اذكر نوع مشروعك، ما تريد إنجازه، وأي مواعيد أو أفكار لديك.</p></details>
+      </div>
+    </section>
+
+    <section class="band rv"><h2>جاهز تبدأ؟</h2><p>أرسل فكرتك الآن ودعنا نحوّلها إلى واقع.</p><a class="btn pri big" href="#request">أرسل طلبك</a></section>
+
     <section id="request">
-      <h2 class="s">أرسل طلبك</h2>
-      <form class="card" id="reqForm" style="max-width:640px;margin:auto">
+      <div class="sh rv"><small>تواصل معنا</small><h2>أرسل طلبك</h2></div>
+      <form class="card rv" id="reqForm" style="max-width:660px;margin:auto">
         <div class="two">
           <div><label for="rName">الاسم</label><input id="rName" required maxlength="100"></div>
           <div><label for="rContact">رقم الجوال أو الإيميل</label><input id="rContact" required maxlength="100"></div>
@@ -86,13 +124,44 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;text-alig
         </div>
         <label for="rDetails">وصف الطلب</label>
         <textarea id="rDetails" required minlength="10" maxlength="3000" placeholder="اشرح فكرتك بشكل مختصر..."></textarea>
-        <button class="btn pri" id="rBtn" style="width:100%">إرسال الطلب</button>
+        <button class="btn pri big" id="rBtn" style="width:100%">إرسال الطلب</button>
         <div class="msg" id="rMsg"></div>
       </form>
     </section>
   </div>
-  <footer><div class="w">© HAEDR AI · <a href="#admin">دخول الإدارة</a></div></footer>
+  <footer><div class="w">© HAEDR AI · <a href="#join">منصة الزبائن والمستقلين</a></div></footer>
 </div>
+
+<div id="platform" class="hid"><div class="w" style="padding-top:20px">
+  <div class="top"><a class="logo" href="#">HAEDR <i>AI</i></a><div class="acts"><a class="btn" href="#">الموقع</a><button class="btn hid" id="pOut">خروج</button></div></div>
+  <div class="card login" id="pAuth">
+    <h2 style="margin-top:0" id="pTitle">تسجيل الدخول</h2>
+    <form id="pForm">
+      <div id="pSignup" class="hid"><label for="pName">الاسم</label><input id="pName" maxlength="60">
+      <label for="pKind">نوع الحساب</label><select id="pKind"><option value="client">زبون (أبحث عن خدمة)</option><option value="freelancer">مستقل (أقدّم خدمات)</option></select></div>
+      <label for="pEmail">البريد الإلكتروني</label><input id="pEmail" type="email" autocomplete="username" required>
+      <label for="pPass">كلمة المرور (6 أحرف على الأقل)</label><input id="pPass" type="password" autocomplete="current-password" minlength="6" required>
+      <button class="btn pri" id="pBtn" style="width:100%">دخول</button>
+      <div class="msg err" id="pMsg"></div>
+    </form>
+    <button class="btn" id="pSwitch" style="width:100%">ليس لديك حساب؟ سجّل</button>
+  </div>
+  <div id="pApp" class="hid ad">
+    <h2 id="pHello"></h2>
+    <div id="pClient" class="hid">
+      <div class="card"><h3 style="margin-top:0">انشر مشروعاً</h3>
+        <input id="jTitle" placeholder="عنوان المشروع" maxlength="120">
+        <textarea id="jDetails" placeholder="تفاصيل المشروع (10 أحرف على الأقل)" maxlength="3000"></textarea>
+        <input id="jBudget" type="number" min="1" placeholder="الميزانية بالدولار">
+        <button class="btn pri" id="jAdd">نشر المشروع</button></div>
+      <h3>مشاريعي وعروضها</h3><div id="myJobs"></div>
+    </div>
+    <div id="pFree" class="hid">
+      <h3>مشاريع مفتوحة</h3><div id="openJobs"></div>
+      <h3>عروضي</h3><div id="myProps"></div>
+    </div>
+  </div>
+</div></div>
 
 <div id="admin" class="hid">
   <div class="w">
@@ -132,6 +201,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:24px 0;text-alig
   </div>
 </div>
 
+<script>
+document.documentElement.classList.add('js');
+(function(){var els=document.querySelectorAll('.rv');
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+var o=new IntersectionObserver(function(a){a.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){o.observe(e)})})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // المفتاح Publishable مخصص للواجهة. لا تضع service_role هنا أبداً.
@@ -201,11 +277,89 @@ $('loginForm').addEventListener('submit', async e => {
 });
 $('logoutBtn').onclick = async () => { await db.auth.signOut(); showLogin('تم تسجيل الخروج.'); };
 
+/* ----- المنصة: زبائن ومستقلين ----- */
+let me = null, pMode = 'in';
+const pShow = ok => { $('pAuth').classList.toggle('hid', ok); $('pApp').classList.toggle('hid', !ok); $('pOut').classList.toggle('hid', !ok); };
+$('pSwitch').onclick = () => {
+  pMode = pMode === 'in' ? 'up' : 'in'; const up = pMode === 'up';
+  $('pSignup').classList.toggle('hid', !up); $('pTitle').textContent = up ? 'إنشاء حساب' : 'تسجيل الدخول';
+  $('pBtn').textContent = up ? 'إنشاء حساب' : 'دخول'; $('pSwitch').textContent = up ? 'لديك حساب؟ ادخل' : 'ليس لديك حساب؟ سجّل';
+};
+$('pForm').addEventListener('submit', async e => {
+  e.preventDefault(); const m = $('pMsg'); m.className = 'msg err'; m.textContent = ''; $('pBtn').disabled = true;
+  const email = $('pEmail').value.trim(), password = $('pPass').value;
+  if (pMode === 'up') {
+    const name = $('pName').value.trim();
+    if (name.length < 2) { m.textContent = 'اكتب اسمك.'; $('pBtn').disabled = false; return; }
+    const { data, error } = await db.auth.signUp({ email, password, options: { data: { name, kind: $('pKind').value } } });
+    if (error) m.textContent = 'تعذر التسجيل: ' + error.message;
+    else if (!data.session) { m.className = 'msg ok'; m.textContent = '✓ تم إنشاء الحساب. أكّد بريدك من الرسالة ثم سجّل الدخول.'; }
+    else await pStart();
+  } else {
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    if (error) m.textContent = /Invalid login/i.test(error.message) ? 'الإيميل أو كلمة المرور غير صحيحة.' : 'تعذر الدخول: ' + error.message; else await pStart();
+  }
+  $('pPass').value = ''; $('pBtn').disabled = false;
+});
+async function pStart() {
+  const { data: { user } } = await db.auth.getUser(); if (!user) return pShow(false);
+  let { data: acc } = await db.from('accounts').select('*').eq('id', user.id).maybeSingle();
+  if (!acc) {
+    const md = user.user_metadata || {};
+    const r = await db.from('accounts').insert({ id: user.id, kind: md.kind === 'freelancer' ? 'freelancer' : 'client', name: String(md.name || 'مستخدم').slice(0, 60) }).select().single();
+    if (r.error) { $('pMsg').textContent = 'تعذر إنشاء الحساب: ' + r.error.message; return pShow(false); }
+    acc = r.data;
+  }
+  me = acc; pShow(true);
+  $('pHello').textContent = 'أهلاً ' + acc.name + ' · ' + (acc.kind === 'client' ? 'زبون' : 'مستقل');
+  $('pClient').classList.toggle('hid', acc.kind !== 'client'); $('pFree').classList.toggle('hid', acc.kind !== 'freelancer');
+  pLoad();
+}
+const gr = s => `<span style="color:var(--m)">${s}</span>`;
+async function pLoad() {
+  if (me.kind === 'client') {
+    const { data, error } = await db.from('jobs').select('*, proposals(*, accounts(name))').eq('client_id', me.id).order('created_at', { ascending: false });
+    if (error) return alert('خطأ: ' + error.message);
+    $('myJobs').innerHTML = data.length ? data.map(j => `<div class="card" style="margin-bottom:12px"><b>${esc(j.title)}</b> ${gr('· ' + esc(j.budget) + '$ · ' + (j.status === 'open' ? 'مفتوح' : 'مغلق'))}<p>${esc(j.details)}</p>` +
+      ((j.proposals || []).map(p => `<div class="row"><div><b>${esc(p.accounts?.name)}</b> · ${esc(p.price)}$<small>${esc(p.message)}</small></div><div class="acts">` +
+        (p.status === 'pending' && j.status === 'open' ? `<button class="btn" onclick="pDecide('${p.id}','${j.id}',true)">قبول</button><button class="btn" onclick="pDecide('${p.id}','${j.id}',false)">رفض</button>` : gr(p.status === 'accepted' ? 'مقبول ✓' : p.status === 'rejected' ? 'مرفوض' : 'بانتظار')) + `</div></div>`).join('') || gr('لا توجد عروض بعد.')) + `</div>`).join('') : gr('لم تنشر مشاريع بعد.');
+  } else {
+    const [o, mp] = await Promise.all([
+      db.from('jobs').select('*, accounts(name)').eq('status', 'open').order('created_at', { ascending: false }),
+      db.from('proposals').select('*, jobs(title)').eq('freelancer_id', me.id).order('created_at', { ascending: false })]);
+    if (o.error || mp.error) return alert('خطأ: ' + (o.error || mp.error).message);
+    const sent = new Set(mp.data.map(p => p.job_id));
+    $('openJobs').innerHTML = o.data.length ? o.data.map(j => `<div class="card" style="margin-bottom:12px"><b>${esc(j.title)}</b> ${gr('· ' + esc(j.budget) + '$ · ' + esc(j.accounts?.name))}<p>${esc(j.details)}</p>` +
+      (sent.has(j.id) ? gr('✓ أرسلت عرضك') : `<div class="two"><input id="pp_${j.id}" type="number" min="1" placeholder="سعرك بالدولار"><input id="pm_${j.id}" placeholder="رسالة العرض" maxlength="2000"></div><button class="btn pri" onclick="pSend('${j.id}')">إرسال العرض</button>`) + `</div>`).join('') : gr('لا توجد مشاريع مفتوحة حالياً.');
+    $('myProps').innerHTML = mp.data.length ? mp.data.map(p => `<div class="row"><div><b>${esc(p.jobs?.title || 'مشروع')}</b> · ${esc(p.price)}$<small>${esc(p.message)}</small></div>${gr(p.status === 'accepted' ? 'مقبول ✓' : p.status === 'rejected' ? 'مرفوض' : 'بانتظار')}</div>`).join('') : gr('لم ترسل عروضاً بعد.');
+  }
+}
+$('jAdd').onclick = async () => {
+  const title = $('jTitle').value.trim(), details = $('jDetails').value.trim(), budget = +$('jBudget').value;
+  if (title.length < 3 || details.length < 10 || !(budget > 0)) return alert('أكمل العنوان والتفاصيل (10 أحرف+) والميزانية.');
+  const { error } = await db.from('jobs').insert({ title, details, budget });
+  if (error) return alert('خطأ: ' + error.message);
+  $('jTitle').value = $('jDetails').value = $('jBudget').value = ''; pLoad();
+};
+async function pSend(id) {
+  const price = +$('pp_' + id).value, message = $('pm_' + id).value.trim();
+  if (!(price > 0) || message.length < 10) return alert('اكتب السعر ورسالة من 10 أحرف على الأقل.');
+  const { error } = await db.from('proposals').insert({ job_id: id, price, message });
+  if (error) return alert('خطأ: ' + error.message); pLoad();
+}
+async function pDecide(pid, jid, accept) {
+  const a = await db.from('proposals').update({ status: accept ? 'accepted' : 'rejected' }).eq('id', pid);
+  if (a.error) return alert('خطأ: ' + a.error.message);
+  if (accept) { await db.from('jobs').update({ status: 'closed' }).eq('id', jid); await db.from('proposals').update({ status: 'rejected' }).eq('job_id', jid).eq('status', 'pending'); }
+  pLoad();
+}
+$('pOut').onclick = async () => { await db.auth.signOut(); me = null; pShow(false); };
+
 /* ----- التوجيه ----- */
 function route() {
-  const adm = location.hash === '#admin';
-  $('site').classList.toggle('hid', adm); $('admin').classList.toggle('hid', !adm);
-  if (adm) checkManager(); else if (location.hash === '' ) window.scrollTo(0, 0);
+  const h = location.hash, v = h === '#admin' ? 'admin' : h === '#join' ? 'platform' : 'site';
+  ['site', 'admin', 'platform'].forEach(x => $(x).classList.toggle('hid', x !== v));
+  if (v === 'admin') checkManager(); else if (v === 'platform') pStart(); else if (h === '') window.scrollTo(0, 0);
 }
 addEventListener('hashchange', route); route();
 </script>
