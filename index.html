@@ -24,4 +24,282 @@ nav button.active,.primary{background:#17649a;border-color:#398dc5}
 .employee{display:flex;align-items:center;gap:12px}
 .emoji{font-size:26px;background:#203b5c;border-radius:13px;padding:11px}
 .employee h3{margin:0 0 3px;font-size:16px}.employee p{margin:0;color:var(--muted);font-size:12px}
-.employee button{margin-inline-start
+.employee button{margin-inline-start:auto}
+.tab{margin:16px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.field{flex:1;min-width:180px}
+input,textarea,select{width:100%;background:#0e1a2b;border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:12px;font:inherit;margin:5px 0}
+textarea{min-height:90px;resize:vertical}
+.task{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.task:last-child{border:0}
+.task.done b{text-decoration:line-through;opacity:.6}
+.tag{font-size:11px;color:var(--green);border:1px solid #326d5a;border-radius:20px;padding:4px 8px}
+.notice{background:#342b18;border:1px solid #75602b;color:#f4dfaa;padding:12px;border-radius:12px;font-size:13px;line-height:1.7;margin:12px 0}
+.hidden{display:none!important}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+.modal.show{display:flex}
+.modalbox{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;max-height:90vh;overflow:auto}
+.close{float:left;background:transparent;border:0;color:#fff;font-size:23px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+#loginGate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.login-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 18px 55px #0005}
+.login-card p{color:var(--muted);line-height:1.7}
+.login-card button{width:100%;margin-top:10px}
+.login-error{color:#ffb4b4;min-height:24px;font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+@media(max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+
+<div id="loginGate">
+  <div class="login-card">
+    <h1>HAEDR AI</h1>
+    <h2>دخول المدير</h2>
+    <p>سجّل الدخول بحساب المدير الذي أنشأته في Supabase.</p>
+    <form id="loginForm">
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <button id="loginBtn" class="primary" type="submit">تسجيل الدخول</button>
+    </form>
+    <div id="loginError" class="login-error"></div>
+  </div>
+</div>
+
+<div id="appShell" class="hidden">
+  <header>
+    <div class="wrap" style="padding:0">
+      <div class="top"><h1>HAEDR AI</h1><button id="logoutBtn">تسجيل الخروج</button></div>
+      <p>مركز قيادة شركتك الرقمية</p>
+      <nav>
+        <button data-tab="home" class="active">الرئيسية</button>
+        <button data-tab="team">الموظفون</button>
+        <button data-tab="tasks">المهام</button>
+        <button data-tab="clients">العملاء</button>
+        <button data-tab="gallery">معرض الأعمال</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="tab">
+      <h2>لوحة القيادة</h2>
+      <div class="stats">
+        <div class="stat">الأقسام<b id="staffCount">8</b></div>
+        <div class="stat">المهام<b id="taskCount">0</b></div>
+        <div class="stat">المنجزة<b id="doneCount">0</b></div>
+        <div class="stat">العملاء<b id="clientCount">0</b></div>
+      </div>
+      <div class="notice">الأقسام أدوات تنظيم وتجهيز مهام، وليست موظفين حقيقيين ولا وكلاء ذكاء اصطناعي يعملون تلقائياً. البيانات محفوظة في قاعدة Supabase الخاصة بك.</div>
+      <h2>ابدأ بسرعة</h2>
+      <div class="row">
+        <button class="primary" data-go="tasks">＋ إضافة مهمة</button>
+        <button data-go="team">عرض الأقسام</button>
+        <button data-go="clients">إضافة عميل</button>
+      </div>
+    </section>
+
+    <section id="team" class="tab hidden">
+      <h2>فريق العمل</h2>
+      <div id="employees" class="grid"></div>
+    </section>
+
+    <section id="tasks" class="tab hidden">
+      <h2>إدارة المهام</h2>
+      <div class="card">
+        <div class="row">
+          <div class="field"><label for="taskTitle">عنوان المهمة</label><input id="taskTitle"></div>
+          <div class="field"><label for="taskOwner">القسم المسؤول</label><select id="taskOwner"></select></div>
+        </div>
+        <label for="taskDetails">تفاصيل المهمة</label>
+        <textarea id="taskDetails"></textarea>
+        <button class="primary" id="addTaskBtn">حفظ المهمة</button>
+      </div>
+      <h2>المهام المسجلة</h2>
+      <div class="card" id="taskList"></div>
+    </section>
+
+    <section id="clients" class="tab hidden">
+      <h2>إدارة العملاء</h2>
+      <div class="card">
+        <div class="row">
+          <div class="field"><label for="clientName">اسم العميل / الشركة</label><input id="clientName"></div>
+          <div class="field"><label for="clientContact">وسيلة التواصل</label><input id="clientContact"></div>
+        </div>
+        <label for="clientNotes">ملاحظات</label>
+        <textarea id="clientNotes"></textarea>
+        <button class="primary" id="addClientBtn">حفظ العميل</button>
+      </div>
+      <h2>قائمة العملاء</h2>
+      <div class="card" id="clientList"></div>
+    </section>
+
+    <section id="gallery" class="tab hidden">
+      <h2>معرض أعمال HAEDR AI</h2>
+      <p class="muted">نماذج تسويقية قابلة للتخصيص. المشاريع التالية نماذج افتراضية وليست أعمالاً منفذة لعملاء حقيقيين.</p>
+      <div class="grid">
+        <div class="card"><span class="tag">01 · مقهى افتراضي</span><h3>☕ مقهى «رُكن»</h3><p class="muted">الهدف: تعريف الجمهور بمشروب مميز وتشجيع الزيارة.</p><p>استراحة صغيرة… ومزاج أطيب ☕ جرّب مشروبنا البارد المميز واستمتع بوقتك على راحتك.</p><p class="muted">التصميم: صورة واضحة للمشروب، خلفية كريمية وبنية دافئة، وعنوان قصير.</p></div>
+        <div class="card"><span class="tag">02 · مغسلة افتراضية</span><h3>🚘 مغسلة «لمعة»</h3><p>سيارتك تستحق عناية مرتّبة. من تنظيف الهيكل إلى ترتيب التفاصيل، نهتم بنظافة سيارتك خطوة بخطوة.</p><p class="muted">التصميم: سيارة نظيفة في مساحة مضاءة، وألوان كحلي وأبيض ولمسة زرقاء.</p></div>
+        <div class="card"><span class="tag">03 · متجر افتراضي</span><h3>🏠 متجر «بيتونة»</h3><p>تفاصيل بسيطة… تفرق ببيتك. اكتشف مجموعة مختارة من مستلزمات المنزل العملية.</p><p class="muted">التصميم: صورة المنتج ضمن خلفية منزلية بسيطة، مع عرض المواصفات المؤكدة فقط.</p></div>
+      </div>
+      <h2>＋ إضافة مشروع جديد للمعرض</h2>
+      <div class="card">
+        <div class="row">
+          <div class="field"><label for="projectName">اسم المشروع</label><input id="projectName"></div>
+          <div class="field"><label for="projectType">المجال</label>
+            <select id="projectType"><option>مقهى</option><option>مغسلة سيارات</option><option>متجر</option><option>مجال آخر</option></select></div>
+        </div>
+        <label for="projectDesc">وصف مختصر للعمل</label>
+        <textarea id="projectDesc"></textarea>
+        <button class="primary" id="addProjectBtn">حفظ في المعرض</button>
+      </div>
+      <div class="card" id="projectList" style="margin-top:12px"></div>
+      <div class="notice">الباقات والأسعار تحتاج تحديداً ومراجعة قبل عرضها على العملاء. العمولة المستهدفة 10% غير مفعّلة كعملية دفع أو محاسبة في هذه النسخة.</div>
+    </section>
+  </main>
+  <footer>HAEDR AI · نسخة تجريبية</footer>
+</div>
+
+<div class="modal" id="modal"><div class="modalbox"><button class="close" id="closeModal" aria-label="إغلاق">×</button><div id="modalContent"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// المفتاح Publishable مخصص للواجهة الأمامية. لا تضع service_role هنا أبداً.
+const SUPABASE_URL = "https://hrouxyzzsgwncfwffzjz.supabase.co";
+const SUPABASE_PUBLIC_KEY = "sb_publishable_ds4Vpwj7X61lOcTAabqFzA_WIgS6Iha";
+
+const staff = [
+  ['🧭','مدير العمليات','تنظيم ومتابعة المهام','يقسم العمل إلى خطوات ويحدد القسم الأنسب.'],
+  ['📣','مسؤول التسويق','خطط وحملات ومحتوى','يجهز أفكار الحملات وخطة النشر.'],
+  ['✍️','كاتب المحتوى','كتابة وتحرير ونصوص','يكتب المنشورات ووصف المنتجات والنصوص.'],
+  ['🌐','المترجم','ترجمة ومراجعة لغوية','يجهز الترجمات ويراجع الصياغة.'],
+  ['🔎','باحث العملاء','بحث سوقي وعملاء محتملون','يساعد في إعداد معايير البحث ورسائل التواصل.'],
+  ['🤝','مسؤول المبيعات','عروض ومتابعة العملاء','يجهز عرض خدمة ورسالة متابعة.'],
+  ['💻','مطور المواقع','تخطيط مواقع وأدوات رقمية','يكتب مواصفات صفحات ومهام تطوير.'],
+  ['📊','المحلل المالي','تسجيل الإيرادات والمصروفات','ينظم الأرقام ويعد ملخصاً مالياً.']
+];
+let db = null, tasks = [], clients = [], projects = [];
+const $ = id => document.getElementById(id);
+const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- الدخول ---------- */
+function showLogin(msg = '') { $('appShell').classList.add('hidden'); $('loginGate').classList.remove('hidden'); $('loginError').textContent = msg; }
+function showApp() { $('loginGate').classList.add('hidden'); $('appShell').classList.remove('hidden'); }
+function friendlyError(e) {
+  const m = String(e?.message || e || 'خطأ غير معروف');
+  if (/Invalid login credentials/i.test(m)) return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+  if (/Email not confirmed/i.test(m)) return 'يجب تأكيد البريد الإلكتروني أولاً من رسالة Supabase.';
+  return 'تعذر تسجيل الدخول: ' + m;
+}
+async function verifyManager() {
+  const { data: { session } } = await db.auth.getSession();
+  if (!session) { showLogin(); return false; }
+  const { data, error } = await db.rpc('is_manager');
+  if (error) { await db.auth.signOut(); showLogin('تعذر التحقق من الصلاحية. تأكد من تشغيل ملف setup.sql.'); return false; }
+  if (data !== true) { await db.auth.signOut(); showLogin('هذا الحساب لا يملك صلاحية المدير.'); return false; }
+  showApp(); await loadAll(); return true;
+}
+
+/* ---------- البيانات ---------- */
+async function loadAll() {
+  const q = t => db.from(t).select('*').order('created_at', { ascending: false });
+  const [t, c, p] = await Promise.all([q('tasks'), q('clients'), q('projects')]);
+  if (t.error || c.error || p.error) { alert('تعذر تحميل البيانات: ' + (t.error || c.error || p.error).message); return; }
+  tasks = t.data; clients = c.data; projects = p.data;
+  renderAll();
+}
+async function run(promise) {
+  const { error } = await promise;
+  if (error) { alert('حدث خطأ: ' + error.message); return false; }
+  await loadAll(); return true;
+}
+async function addTask(title, details, owner) {
+  title = title.trim(); if (!title) { alert('اكتب عنوان المهمة'); return false; }
+  return run(db.from('tasks').insert({ title, details: details.trim(), owner }));
+}
+const toggleTask = id => run(db.from('tasks').update({ done: !tasks.find(t => t.id === id).done }).eq('id', id));
+const deleteRow = (table, id) => confirm('متأكد من الحذف؟') && run(db.from(table).delete().eq('id', id));
+
+/* ---------- العرض ---------- */
+function renderAll() {
+  $('taskCount').textContent = tasks.length;
+  $('doneCount').textContent = tasks.filter(t => t.done).length;
+  $('clientCount').textContent = clients.length;
+  $('taskList').innerHTML = tasks.length ? tasks.map(t => `
+    <div class="task ${t.done ? 'done' : ''}"><div><b>${esc(t.title)}</b>
+    <div class="muted">${esc(staff[t.owner]?.[1] || 'قسم غير معروف')} · ${esc(t.details || 'بدون تفاصيل')}</div></div>
+    <div class="row"><button onclick="toggleTask('${t.id}')">${t.done ? 'إعادة فتح' : 'إنجاز'}</button>
+    <button onclick="deleteRow('tasks','${t.id}')">حذف</button></div></div>`).join('') : '<p class="muted">لا توجد مهام بعد.</p>';
+  $('clientList').innerHTML = clients.length ? clients.map(c => `
+    <div class="task"><div><b>${esc(c.name)}</b><div class="muted">${esc(c.contact || '')} · ${esc(c.notes || '')}</div></div>
+    <button onclick="deleteRow('clients','${c.id}')">حذف</button></div>`).join('') : '<p class="muted">لا يوجد عملاء بعد.</p>';
+  $('projectList').innerHTML = projects.length ? projects.map(p => `
+    <div class="task"><div><b>${esc(p.name)}</b><div class="muted">${esc(p.type)} · ${esc(p.descr)}</div></div>
+    <button onclick="deleteRow('projects','${p.id}')">حذف</button></div>`).join('') : '<p class="muted">لم تضف مشاريع بعد.</p>';
+}
+function renderStaff() {
+  $('employees').innerHTML = staff.map((s, i) => `<div class="card employee"><div class="emoji">${s[0]}</div>
+    <div><h3>${esc(s[1])}</h3><p>${esc(s[2])}</p></div><button onclick="openStaff(${i})">فتح</button></div>`).join('');
+  $('taskOwner').innerHTML = staff.map((s, i) => `<option value="${i}">${esc(s[1])}</option>`).join('');
+}
+function showTab(t) {
+  document.querySelectorAll('main .tab').forEach(s => s.classList.toggle('hidden', s.id !== t));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  window.scrollTo(0, 0);
+}
+function openStaff(i) {
+  const s = staff[i];
+  $('modalContent').innerHTML = `<h2>${s[0]} ${esc(s[1])}</h2><p class="muted">${esc(s[2])}</p><p>${esc(s[3])}</p>
+    <div class="notice">هذا الدور يساعد في تنظيم وتجهيز العمل فقط. ليس موظفاً حقيقياً ولا يتصل بمحرك AI تلقائياً.</div>
+    <h3>أنشئ مهمة لهذا القسم</h3>
+    <input id="quickTitle" placeholder="عنوان المهمة"><textarea id="quickDetails" placeholder="تفاصيل المهمة"></textarea>
+    <button class="primary" onclick="quickTask(${i})">إضافة المهمة</button>`;
+  $('modal').classList.add('show');
+}
+const closeModal = () => $('modal').classList.remove('show');
+async function quickTask(i) {
+  if (await addTask($('quickTitle').value, $('quickDetails').value, i)) { closeModal(); showTab('tasks'); }
+}
+
+/* ---------- الأحداث ---------- */
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => showTab(b.dataset.go));
+$('closeModal').onclick = closeModal;
+$('modal').onclick = e => { if (e.target.id === 'modal') closeModal(); };
+$('addTaskBtn').onclick = async () => {
+  if (await addTask($('taskTitle').value, $('taskDetails').value, +$('taskOwner').value)) { $('taskTitle').value = ''; $('taskDetails').value = ''; }
+};
+$('addClientBtn').onclick = async () => {
+  const name = $('clientName').value.trim(); if (!name) return alert('اكتب اسم العميل');
+  if (await run(db.from('clients').insert({ name, contact: $('clientContact').value.trim(), notes: $('clientNotes').value.trim() })))
+    ['clientName','clientContact','clientNotes'].forEach(id => $(id).value = '');
+};
+$('addProjectBtn').onclick = async () => {
+  const name = $('projectName').value.trim(), descr = $('projectDesc').value.trim();
+  if (!name || !descr) return alert('اكتب اسم المشروع ووصفه أولاً');
+  if (await run(db.from('projects').insert({ name, type: $('projectType').value, descr })))
+    { $('projectName').value = ''; $('projectDesc').value = ''; }
+};
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!db) { $('loginError').textContent = 'إعداد Supabase غير مكتمل.'; return; }
+  const btn = $('loginBtn'); btn.disabled = true; btn.textContent = 'جارٍ التحقق...'; $('loginError').textContent = '';
+  const { error } = await db.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  if (error) showLogin(friendlyError(error)); else await verifyManager();
+  $('password').value = ''; btn.disabled = false; btn.textContent = 'تسجيل الدخول';
+});
+$('logoutBtn').onclick = async () => { await db.auth.signOut(); showLogin('تم تسجيل الخروج.'); };
+
+/* ---------- تشغيل ---------- */
+renderStaff();
+(async () => {
+  if (!window.supabase?.createClient) return showLogin('تعذر تحميل مكتبة Supabase. تحقق من الإنترنت وأعد التحميل.');
+  db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLIC_KEY);
+  await verifyManager();
+  db.auth.onAuthStateChange((event, session) => { if (event === 'SIGNED_OUT' || !session) showLogin(); });
+})();
+</script>
+</body>
+</html>
